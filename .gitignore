@@ -8,7 +8,6 @@ __pycache__/
 /home/.claude/claude-memories/
 
 # Skill links created by install.sh and by other repos (~/.agents links to home/.agents)
-/home/.agents/skills/nbr-*
 /home/.agents/skills/text-to-speech
 /home/.agents/skills/terminal-browser
 /home/.agents/skills/bkt

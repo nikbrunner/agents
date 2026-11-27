@@ -54,13 +54,12 @@ install.sh, symlinks.yml and scripts/ are for Nik's machines, and they replace g
 
 ## What is here
 
-| Folder                     | Holds                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------ |
-| [`skills`](skills)         | My `nbr-*` skills                                                                    |
-| [`mods`](mods)             | Claude Code mods, published as the `nbr` plugin marketplace                          |
-| [`plugins`](plugins)       | Claude Code plugins for my own setup, in the same `nbr` marketplace                  |
-| [`statusline`](statusline) | A Claude Code status line for subagents and the hooks that feed it                   |
-| [`home`](home)             | Agent config that mirrors `~`: global `AGENTS.md`, subagents, Claude Code, Pi, Codex |
+| Folder                     | Holds                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| [`mods`](mods)             | Claude Code mods, published as the `nbr` plugin marketplace                       |
+| [`plugins`](plugins)       | Claude Code plugins for my own setup, in the same `nbr` marketplace               |
+| [`statusline`](statusline) | A Claude Code status line for subagents and the hooks that feed it                |
+| [`home`](home)             | Agent config that mirrors `~`: global `AGENTS.md`, skills, Claude Code, Pi, Codex |
 
 ## Install the skills
 
@@ -69,20 +68,13 @@ install.sh, symlinks.yml and scripts/ are for Nik's machines, and they replace g
 > menu, you can find them by typing `/nbr`, and names like `/commit` stay free for yours. I wish
 > more third-party skills did this.
 
-The skills sit in two folders. [`engineering`](skills/engineering) covers coding work and the tools
-it runs on. [`personal`](skills/personal) covers life outside the code. [Skills](#skills) lists what
-each one needs installed first.
+The skills sit in [`home/.agents/skills`](home/.agents/skills), next to the few third-party skills
+tracked there. [Skills](#skills) lists what each one needs installed first.
 
 All of them:
 
 ```sh
 npx skills add nikbrunner/agents
-```
-
-One folder:
-
-```sh
-npx skills add https://github.com/nikbrunner/agents/tree/main/skills/engineering
 ```
 
 One skill:
@@ -108,11 +100,12 @@ What it does:
   file is moved aside as `<name>.backup.<timestamp>`; [`scripts/symlinks.sh`](scripts/symlinks.sh)
   does the linking and runs on its own too, and its `--dry-run` shows what would change. It is a
   copy of the linker in my dots repo, whose `dots link` runs this one after its own.
-- Links every skill folder in `skills/<group>/` into `~/.agents/skills`, removing links whose skill
-  no longer exists and never replacing a real file or directory.
+- Links the third-party skills from `skills-lock.json` into `~/.agents/skills`, removing links whose
+  skill no longer exists and never replacing a real file or directory.
 - Points `~/.claude/skills` and `~/.claude-work/skills` at `~/.agents/skills`.
 
-Run it again after adding or removing a skill or a `symlinks.yml` entry.
+Run it again after changing a `symlinks.yml` entry or a third-party skill. A new `nbr-` skill needs
+no run: it lives in `home/.agents/skills`, and `~/.agents` already links to `home/.agents`.
 
 ### Third-party skills
 
@@ -198,9 +191,9 @@ watches how much runs at once, and at day close offers to tear down sessions who
 which it does only on my yes.
 
 Its half-hourly check-in runs through a hook in a circle's notes repo.
-[`scripts/checkin.py`](skills/personal/nbr-bob/scripts/checkin.py) reads the sessions, checkouts,
-calendar, time-block ledger, PRs and tickets itself. It drops the check-in while I'm talking to Bob
-or when nothing changed, and otherwise hands Bob only what changed.
+[`scripts/checkin.py`](home/.agents/skills/nbr-bob/scripts/checkin.py) reads the sessions,
+checkouts, calendar, time-block ledger, PRs and tickets itself. It drops the check-in while I'm
+talking to Bob or when nothing changed, and otherwise hands Bob only what changed.
 
 #### A PR review
 

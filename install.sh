@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Link the agent config from symlinks.yml into ~, restore the third-party skills from
-# skills-lock.json, link them and every skill in skills/<group>/ into ~/.agents/skills, and point
-# the Claude Code skill directories at it. Arguments go to the linker (--dry-run, --verbose, ...).
+# skills-lock.json, link them into ~/.agents/skills, and point the Claude Code skill directories at
+# it. Own skills live in home/.agents/skills itself, so a new one needs no install. Arguments go to
+# the linker (--dry-run, --verbose, ...).
 set -e
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -28,7 +29,7 @@ for link in "$target"/*; do
     fi
 done
 
-for skill in "$repo"/skills/*/*/ "$repo"/.agents/skills/*/; do
+for skill in "$repo"/.agents/skills/*/; do
     [ -d "$skill" ] || continue
     skill="${skill%/}"
     dest="$target/$(basename "$skill")"
