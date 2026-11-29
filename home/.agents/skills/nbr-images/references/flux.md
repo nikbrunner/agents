@@ -5,12 +5,12 @@ and the traps. Built from BFL's FLUX 3 guides (see Sources) and from our own ses
 
 ## Models
 
-| Model               | Use                                                                                                                 | Cost                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `flux3_image`       | Everything by default: drafts, keepers, edits. Up to 10 references, sized by `aspect_ratio` + `resolution`, no seed | `768sq` 4.1, `1k` 4.8, `2k` 10 credits |
-| `flux2_klein_4b`    | Pose sketches                                                                                                       | 1.4 credits                            |
-| `flux2_pro_preview` | Outpainting (see Editing), fixed `seed`                                                                             | about 12 credits at 3.4 MP             |
-| `flux2_max`         | Looks most like a real frame, loses proportions and costume                                                         | 16 credits                             |
+| Model               | Use                                                                                                                 | Cost                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `flux3_image`       | Everything by default: drafts, keepers, edits. Up to 10 references, sized by `aspect_ratio` + `resolution`, no seed | `768sq` 4.1, `1k` 4.8, `2k` 10, `4k` 60.7 credits |
+| `flux2_klein_4b`    | Pose sketches                                                                                                       | 1.4 credits                                       |
+| `flux2_pro_preview` | Outpainting (see Editing), fixed `seed`                                                                             | about 12 credits at 3.4 MP                        |
+| `flux2_max`         | Looks most like a real frame, loses proportions and costume                                                         | 16 credits                                        |
 
 FLUX.2 models size by `width` × `height`, at most 4 MP in total.
 
@@ -44,6 +44,14 @@ light, the framing. Put first whatever matters most.
   build in words instead.
 - **Leave out a reference the frame does not show.** A face reference pulls a back view around to
   the front. For a back view, pass the hair crop and nothing else from the head.
+- **A face reference outweighs the words.** "Full rounded cheeks" barely moves a face a reference
+  sets; to change the face, change the reference. Two face references compete, and the sharper one
+  wins, so a character gets one face reference.
+- **A reference passes on what the face wears.** A headset, a hair clip or lipstick in the face
+  reference comes through even when the prompt says otherwise. Edit it out of the reference once.
+- **A character sheet holds a face across scenes.** One sheet as image 1 (a large portrait, head
+  turns, expressions) kept a face from close-up to a small figure in a room. Pass the sheet and say
+  what to take from it: "nothing of its grey background, its layout or its tank top".
 
 ## Positions
 
@@ -98,6 +106,13 @@ A face that takes up only a few dozen pixels comes out smeared: eyes, a watch, s
 shots with a small figure go natively to `2k`. An edit of a `1k` draft up to `2k` only enlarges the
 smear. `768sq` is for testing wording, not for judging faces.
 
+A face that fills about a fifth of the frame's height holds at `2k`. A smaller figure, such as one
+person on a bench in a gallery, needs `4k`.
+
+A famous place takes the frame. With Odeonsplatz or a museum hall in the prompt, FLUX frames the
+landmark wide and shrinks the figure, even under "medium shot". When the face matters, give the
+figure the space in words ("she fills the left half of the frame") or render at `4k`.
+
 `flux3_image` renders up to `4k` (about 16 MP) at about six times the cost of `2k`. A finished image
 goes there natively instead of through an upscaler. When an upscale is the only way, run the model
 on the image at its native size and scale down afterwards: `upscayl-bin -n high-fidelity-4x -s 4`,
@@ -145,6 +160,10 @@ nothing of an older surface comes along.
   most 4 MP. Shrink a larger source first (a 2k frame to 2240×960, out to 2800×1200). It redraws the
   figure too, not only the new edges.
 - Hex codes pin a color in an edit: "change only her hair to #d8a7b1".
+- An edit of a sheet with one large panel and many small ones changes the large panel and leaves the
+  small ones as they were. To change the face on a sheet, render a new sheet from the new face.
+- A sheet's counts and directions drift: seven head turns come out as five, and "profile facing
+  right" faces left. Mirror a panel locally when a direction matters.
 
 ## Filters
 

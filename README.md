@@ -289,7 +289,7 @@ How agents write for me, Bob and the daily notes, tasks in Things 3, and speech 
 | `nbr-changelog-things` | Log a day's development work as completed Things items         | Things 3, the `things` CLI, `nbr-activity`                                                                      |
 | `nbr-tts`              | Turn text into speech with ElevenLabs                          | ElevenLabs account, the `elevenlabs` CLI, jq, ffmpeg, `npx skills add elevenlabs/skills --skill text-to-speech` |
 | `nbr-apple-music`      | Curate, clean up and organize Apple Music, and import mixes    | macOS, Music.app, the `apple-music` MCP, yt-dlp, ffmpeg                                                         |
-| `nbr-images`           | Generate and edit images with FLUX                             | The `FLUX` MCP, `cwebp`                                                                                         |
+| `nbr-images`           | Generate and edit images with FLUX                             | The `FLUX` MCP, `cwebp`, the `claudia` MCP for Claudia                                                          |
 | `nbr-tv`               | Manage my LG TV: launcher, themes, wallpapers, apps, root      | The TV on the LAN, the `tv` MCP server in pi                                                                    |
 | `nbr-secrets`          | Wire a secret from Proton Pass into the one tool that needs it | `pass-cli`                                                                                                      |
 

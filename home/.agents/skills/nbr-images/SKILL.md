@@ -3,7 +3,7 @@ name: nbr-images
 description:
   Generate or edit images with FLUX through the Black Forest Labs MCP, such as covers, artwork,
   wallpapers and illustrations. Use when Nik wants an image made, changed or restyled.
-compatibility: The FLUX MCP (https://mcp.bfl.ai).
+compatibility: The FLUX MCP (https://mcp.bfl.ai); the claudia MCP (https://claudia.gallery/mcp) for Claudia.
 ---
 
 # Images
@@ -13,6 +13,11 @@ them. A repo with its own image skill adds its subjects and where files go, on t
 
 Read [references/flux.md](references/flux.md) before writing a prompt: the models and their costs,
 the wording that works, edits, filters and the traps.
+
+## Subjects
+
+- **Claudia**, the claudia.gallery pop star: read [references/claudia.md](references/claudia.md)
+  before any image of her.
 
 ## Prompt
 
