@@ -4,9 +4,15 @@
   "type": "module",
   "scripts": {
     "format": "vp fmt",
-    "verify:format": "vp fmt --check"
+    "lint": "vp lint --fix",
+    "verify:format": "vp fmt --check",
+    "verify:lint": "vp lint",
+    "verify:typecheck": "vp check --no-fmt --no-lint",
+    "verify:tests": "vp test run",
+    "verify:full": "npm run verify:format && npm run verify:lint && npm run verify:typecheck && npm run verify:tests"
   },
   "devDependencies": {
+    "@types/node": "^24.19.4",
     "vite-plus": "^1.4.0"
   },
   "engines": {

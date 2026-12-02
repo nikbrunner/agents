@@ -8,6 +8,7 @@
 // idempotent, so the duplication costs nothing.
 
 import { spawn } from "node:child_process";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 function record() {
   try {
@@ -22,7 +23,7 @@ function record() {
   }
 }
 
-export default function (pi) {
+export default function (pi: ExtensionAPI) {
   pi.on("session_start", () => record());
   pi.on("agent_end", () => record());
 }

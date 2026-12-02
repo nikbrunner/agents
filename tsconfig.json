@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "lib": ["ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "types": ["node"]
+  },
+  "include": ["hooks/**/*.ts", "home/.claude/hooks/**/*.ts", "home/.pi/agent/extensions/**/*.ts"],
+  "exclude": ["**/node_modules"]
+}

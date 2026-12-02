@@ -1,3 +1,4 @@
+import { test } from "vite-plus/test";
 import {
 	buildFocusPrompt,
 	getConversationStateSummaryConfig,
@@ -7,7 +8,7 @@ import {
 	shouldRefreshSummary,
 } from "../pi-topbar/lib/summary.ts";
 
-Deno.test("reads summary settings from the conversation-state provider", () => {
+test("reads summary settings from the conversation-state provider", () => {
 	const config = getConversationStateSummaryConfig([
 		{ provider: "session-name" },
 		{
@@ -25,7 +26,7 @@ Deno.test("reads summary settings from the conversation-state provider", () => {
 	}
 });
 
-Deno.test("extracts the latest user focus from string and text-block messages", () => {
+test("extracts the latest user focus from string and text-block messages", () => {
 	if (extractUserText({ role: "user", content: "  Fix the overlay  " }) !== "Fix the overlay") {
 		throw new Error("Did not extract a string user message");
 	}
@@ -42,7 +43,7 @@ Deno.test("extracts the latest user focus from string and text-block messages", 
 	}
 });
 
-Deno.test("builds an inferred goal prompt instead of requesting verbatim text", () => {
+test("builds an inferred goal prompt instead of requesting verbatim text", () => {
 	const prompt = buildFocusPrompt({
 		request: "Please clean up the topbar and make the reminder useful across sessions.",
 		recentConversation: ["User: We are improving the Pi topbar.", "Assistant: The current bar shows the last response."],
@@ -59,7 +60,7 @@ Deno.test("builds an inferred goal prompt instead of requesting verbatim text", 
 	}
 });
 
-Deno.test("throttles summary generation after the first update", () => {
+test("throttles summary generation after the first update", () => {
 	if (getSummaryDelay({ lastSummaryAt: 0, now: 10_000, minIntervalMs: 60_000 }) !== 0) {
 		throw new Error("The first summary should run immediately");
 	}
@@ -71,7 +72,7 @@ Deno.test("throttles summary generation after the first update", () => {
 	}
 });
 
-Deno.test("refreshes on turns but not individual tool calls", () => {
+test("refreshes on turns but not individual tool calls", () => {
 	if (!shouldRefreshSummary("turn_end") || !shouldRefreshSummary("agent_settled")) {
 		throw new Error("Expected turn boundaries to refresh summaries");
 	}
@@ -80,7 +81,7 @@ Deno.test("refreshes on turns but not individual tool calls", () => {
 	}
 });
 
-Deno.test("builds a progress-only summary prompt", () => {
+test("builds a progress-only summary prompt", () => {
 	const prompt = buildSummaryPrompt({
 		request: "Please rework the topbar summary.",
 		focus: "Rework the topbar summary",

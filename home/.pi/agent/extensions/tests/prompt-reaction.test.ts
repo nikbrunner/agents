@@ -1,6 +1,7 @@
+import { test } from "vite-plus/test";
 import { addPromptReactionInstruction } from "../lib/prompt-reaction.ts";
 
-Deno.test("preserves the system prompt and adds the opening reaction rules", () => {
+test("preserves the system prompt and adds the opening reaction rules", () => {
 	const result = addPromptReactionInstruction("Base system prompt");
 
 	if (!result.startsWith("Base system prompt\n\n")) {

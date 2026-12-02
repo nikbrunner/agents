@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import type { Context } from "@earendil-works/pi-ai";
-import { Box, Text, truncateToWidth, type Component, visibleWidth } from "@earendil-works/pi-tui";
+import { Box, Text, truncateToWidth, type Component, type KeyId, visibleWidth } from "@earendil-works/pi-tui";
 import { darkenRgb, paintBackground, type RgbColor } from "./lib/colors";
 import {
 	applyTopbarPadding,
@@ -129,7 +129,7 @@ function readConfig(): TopbarConfig {
 
 function renderContent(content: TopbarProviderContent, width: number): string[] {
 	if (content === undefined) return [];
-	return Array.isArray(content) ? content : content.render(width);
+	return Array.isArray(content) ? content : [...content.render(width)];
 }
 
 function limitProviderLines(lines: string[], maxLines: number, width: number): string[] {
@@ -162,7 +162,7 @@ class TopbarShell implements Component {
 		return this.config.maxHeight;
 	}
 
-	render(width: number): string[] {
+	render(width: number): readonly string[] {
 		const contentWidth = Math.max(1, width - this.config.padding.left - this.config.padding.right);
 		const sections: string[][] = [];
 		const maxLines: number[] = [];
@@ -436,7 +436,7 @@ export default function (pi: ExtensionAPI): void {
 		}
 	});
 
-	pi.registerShortcut(config.shortcut, {
+	pi.registerShortcut(config.shortcut as KeyId, {
 		description: "Cycle Pi Topbar compact, expanded, and hidden views",
 		handler: async () => {
 			view = nextTopbarView(view);

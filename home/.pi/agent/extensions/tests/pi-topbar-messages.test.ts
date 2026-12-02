@@ -1,6 +1,7 @@
+import { test } from "vite-plus/test";
 import { extractAssistantText } from "../pi-topbar/lib/messages.ts";
 
-Deno.test("extracts text blocks from an assistant message", () => {
+test("extracts text blocks from an assistant message", () => {
 	const text = extractAssistantText({
 		role: "assistant",
 		content: [
@@ -15,7 +16,7 @@ Deno.test("extracts text blocks from an assistant message", () => {
 	}
 });
 
-Deno.test("ignores assistant messages without visible text", () => {
+test("ignores assistant messages without visible text", () => {
 	const text = extractAssistantText({
 		role: "assistant",
 		content: [{ type: "toolCall", name: "read" }],

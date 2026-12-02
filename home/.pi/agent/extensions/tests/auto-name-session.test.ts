@@ -1,6 +1,7 @@
+import { test } from "vite-plus/test";
 import { findAutoNameModel } from "../lib/auto-name-session.ts";
 
-Deno.test("selects the Codex model for automatic session names", () => {
+test("selects the Codex model for automatic session names", () => {
 	const calls: string[] = [];
 	const model = { id: "gpt-5.6-luna" };
 

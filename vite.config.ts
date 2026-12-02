@@ -1,6 +1,19 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  test: {
+    include: [
+      "hooks/**/*.test.ts",
+      "home/.claude/hooks/**/*.test.ts",
+      "home/.pi/agent/extensions/tests/**/*.test.ts",
+    ],
+  },
+  lint: {
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+  },
   fmt: {
     proseWrap: "always",
     ignorePatterns: [
