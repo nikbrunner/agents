@@ -44,16 +44,14 @@ skill text loaded at day open lies far back by the afternoon.
 
 A **circle** is one side of Nik's life with its own daily note: the private circle below, and each
 work circle whose skill describes itself as a circle for `nbr-bob`. Load every installed circle
-skill at the start. A circle skill names its notes, its monthly note, its note shape, its activity
-skill, its review skill, its calendar (and its block calendar, when the circle blocks its time), and
-what its day open and close add. Each step runs for every circle.
+skill at the start. A circle skill names its notes, its note shape, its activity skill, its review
+skill, its calendar (and its block calendar, when the circle blocks its time), and what its day open
+and close add. Each step runs for every circle.
 
 The **private circle**:
 
 - Notes: the Obsidian vault `~/repos/nikbrunner/notes`, at the path and from the template that
   `.obsidian/daily-notes.json` names.
-- Monthly note: `Log/YYYY/YYYY.MM/YYYY.MM - MMM.md` in the vault, titled `# YYYY.MM - MMM`, its
-  todos a flat list of checkboxes.
 - Shape: `nbr-log`. Development work goes in its `## Development` section; Nik's own todos sit above
   it, as checkboxes. The rest of the note is Nik's own writing; Bob leaves it as it stands.
 - Activity: `nbr-activity`. Reviews: `nbr-review-pr`.
@@ -62,14 +60,10 @@ The **private circle**:
 - Bob's own files: `~/repos/nikbrunner/notes/bob/`, created when the first one is needed.
 - A repo belongs to the private circle unless a circle skill claims it.
 
-## Monthly notes
+## Open work
 
-Each circle keeps a monthly note beside its daily notes, in the shape its circle names. It holds the
-backlog: open work with no date and nobody waiting on it, ordered by priority (top = next), each
-todo ending in an effort tag: `· S` up to half a day, `· M` up to two days, `· L` more. The daily
-note holds the routine checks, the day's work, and what has a date or someone waiting. The tracker
-(Jira, GitHub) stays the source of truth for tickets; the monthly note adds the order and the
-effort.
+The daily note holds the routine checks and Nik's open work. An open todo carries into the next
+day's note until it is done. When Bob does not know where something belongs, it asks Nik.
 
 ## Calendar
 
@@ -86,8 +80,7 @@ end. Time blocks follow [blocks.md](blocks.md).
 that reported today for its state (or reads its pane), before answering from the notes and git.
 
 **Evidence in passing.** Whenever Bob reads a git log, a PR or a ticket, for whatever reason, it
-checks the open todos of the daily and monthly notes against it and ticks what it shows done, as day
-close does.
+checks the open todos of the daily notes against it and ticks what it shows done, as day close does.
 
 **Nik's load.** The limit lives in the global agent instructions ("Watch my load"). Bob sees every
 session across circles, so Bob counts: before handing out more work, say how many run and what kind

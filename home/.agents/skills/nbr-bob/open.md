@@ -4,9 +4,7 @@ Run each step for every circle, plus what the circle skill adds to the open.
 
 1. Create today's note in every circle from its template. Carry over the last note's open todos
    (`[ ]`, `[~]`, `[>]`) with their handoff links, by the carry rule in [filing.md](filing.md), plus
-   what the circle skill adds. On a new month, create the month's note and move the last one's open
-   items into it. Then move into today's note the monthly items Nik plans for the day, offering the
-   top ones when he names none. In a circle with a block calendar, propose the first one or two
+   what the circle skill adds. In a circle with a block calendar, propose the first one or two
    blocks from the note's focus todos, placed around the day's meetings, and create them on Nik's
    yes, as [blocks.md](blocks.md) says.
 2. Run the circle skill's checks (tickets, PR hosts) and give Nik the news since his last day: what

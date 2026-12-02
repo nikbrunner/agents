@@ -9,10 +9,9 @@ circle whose skill claims the repo wins.
 
 Take the report field by field:
 
-- **What** finds the todo, in the daily or the monthly note. A todo already there changes in place;
-  only new work that passes the two questions of "Forget by default, then ask when" adds one, under
-  the heading the circle's shape gives the repo. New work with no date and nobody waiting goes to
-  the monthly note.
+- **What** finds the todo in the daily note. A todo already there changes in place; only new work
+  that passes the two questions of "Forget by default, then ask when" adds one, under the heading
+  the circle's shape gives the repo.
 - **Done today** ticks the matching children. A done point that passes the two questions adds one
   line; otherwise it goes nowhere. A list of commits shrinks to the outcome. In the private note,
   done work goes under the repo's bullet in `## Development`, in `nbr-log`'s shape.

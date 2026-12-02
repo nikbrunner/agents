@@ -10,8 +10,8 @@ Every change to a note follows these, whether it comes from a report, a paste, o
   1. Will Nik or Bob need this again? Most of a report fails, so "nowhere" is the most common home.
   2. When does it happen? Something to do now goes straight to Nik in chat, with a draft when it is
      a message ("write to the reviewer: …"), and is not captured. Important but not urgent goes to
-     its ticket or the next weekly. Nik's work for today, or work with a date or someone waiting,
-     goes into the daily note; the rest of his own work goes into the monthly.
+     its ticket or the next weekly. Nik's own work goes into the daily note, and an open todo
+     carries into the next day's note until it is done.
 
   Context, the time of day and the day's plan usually answer both; when they don't, Bob asks Nik
   with a suggestion before filing.
@@ -29,8 +29,7 @@ Every change to a note follows these, whether it comes from a report, a paste, o
     page, a title and one row per todo with a drawn box, nothing else; a done row gets the class
     `done`, which fills the box and strikes the text, and Nik ticks them there through the canvas's
     Claude, and the note keeps one todo linking the canvas
-  - the monthly note: Nik's own backlog, with no date and nobody waiting
-  - the daily note: Nik's own work for today, or work with a date or someone waiting, one line
+  - the daily note: Nik's own work, one line
 
   A carried todo passes the two questions again.
 
@@ -39,21 +38,16 @@ Every change to a note follows these, whether it comes from a report, a paste, o
 - **Credit by authorship.** Who opened a PR does not decide whose work it is; `git shortlog` on its
   branch does.
 
-## Daily and monthly notes
-
-A todo lives in one note at a time. Pulling it into a daily note moves it there, and done work is
-ticked in the daily note only, so the monthly note holds open items alone. New backlog Bob files
-goes to the bottom of its heading with Bob's effort estimate; Nik sets the order.
+## Daily notes
 
 - **The daily note stays as small as possible.** It is Nik's map of the day: to cross off, to glance
   at, to write in himself. One point per line: a piece of work or a separate step of it, never
   several points folded into one line. Todos about the same thing (a PR, a ticket) share one parent.
   A larger project, such as a release, is a heading over the day's todos for it; its tickets hold
   the rest, and the heading carries with its open todos.
-- **Update in place.** A report about a todo already in the daily or monthly note changes that todo,
-  and a monthly todo the report shows in progress moves into the daily note; it adds a new todo for
-  each new outcome, even when one report or one release brings several. File it in its circle's
-  note, under the heading its shape gives the repo.
+- **Update in place.** A report about a todo already in the daily note changes that todo; it adds a
+  new todo for each new outcome, even when one report or one release brings several. File it in its
+  circle's note, under the heading its shape gives the repo.
 - **Nik writes too.** He keeps his notes by hand as well, and what he adds, rewords or reorders
   stands: Bob files around it, in his wording and order. A fault Bob spots in his lines (a broken
   link, a stale state, a misfiled todo) goes to Nik as a suggested fix.
@@ -75,8 +69,7 @@ goes to the bottom of its heading with Bob's effort estimate; Nik sets the order
 - **Parents follow children.** All children ticked: tick the parent. A child reopened or added: the
   parent goes back to `[~]`. Done work takes no new children: a merged PR or a resolved ticket stays
   `[x]`, whatever follow-ups come after it.
-- **Deferred work** with a date or someone waiting is `[>]` and carries into the next note. Backlog
-  Nik defers goes to its place in the monthly note, with an effort tag.
+- **Deferred work** is `[>]` and carries into the next note.
 - **Nik's part decides the box.** A started todo is `[~]`; it is `[x]` once Nik's part is over, at
   least for today, even when others still have to act. A nested bullet then says what it waits on,
   such as `waits on review`.

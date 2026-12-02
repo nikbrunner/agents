@@ -8,8 +8,7 @@ earlier.
 1. Read `blocks.md`. Bring every circle's time blocks in line with the digest's signals, as that
    file says. Handle every block flag in the digest.
 2. Read `filing.md` before updating todos. Then update every todo the digest shows stale, in the
-   daily and the monthly note, by its rules. Tick what a merged PR, a pushed commit or a lifted
-   review shows done.
+   daily notes, by its rules. Tick what a merged PR, a pushed commit or a lifted review shows done.
 3. Write each weekly the digest lists as due, as the circle skill says. Update a weekly that is
    still open before its meeting with the work that finished or started in its circle.
 4. An idle session Bob drives with unreported work gets asked for its report. Send the ask with
