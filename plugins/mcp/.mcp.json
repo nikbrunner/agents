@@ -8,8 +8,8 @@
     },
     "chrome-devtools": {
       "type": "stdio",
-      "command": "chrome-devtools-mcp",
-      "args": ["--isolated"],
+      "command": "/Users/brunner/.local/bin/chrome-dev",
+      "args": ["mcp"],
       "env": {}
     },
     "claude-design": {

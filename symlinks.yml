@@ -32,6 +32,7 @@ common:
   home/.local/bin/claude-hooks: ~/.local/bin/claude-hooks
   home/.local/bin/claude-account-label: ~/.local/bin/claude-account-label
   home/.local/bin/claude-cache-countdown: ~/.local/bin/claude-cache-countdown
+  home/.local/bin/chrome-dev: ~/.local/bin/chrome-dev
 
   # Codex CLI: only the config; authentication, sessions and runtime state
   # stay local.

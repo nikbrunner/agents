@@ -110,15 +110,15 @@ previous version?
 ### Web and browser
 
 - **Exa MCP** for web search: examples, patterns, solutions the docs lack.
-- **Claude in Chrome** first for anything in a browser, whenever its tools
-  (`mcp__claude-in-chrome__*`) are available. It drives my own Chrome with my logins in place. Load
-  the `claude-in-chrome` skill before the first call.
-- **Chrome DevTools MCP** for anything in a browser when Claude in Chrome is not available, and for
-  what it lacks: performance traces, Lighthouse, heap snapshots, device emulation. It launches its
-  own Chrome with a throwaway profile per server instance, so auth-dependent work logs in every
-  time. A session that persists needs `--userDataDir <path>`, `--autoConnect` or `--browserUrl` in
-  the MCP server config, then an agent restart. Prefer `take_snapshot` over `take_screenshot` when
-  the question is structure or text; the snapshot costs less context.
+- **The dev Chrome** is the one browser agents drive: a Chrome with its own profile per Claude
+  account, where my logins live. Run `chrome-dev` before the first browser tool; it starts the
+  Chrome for this session's account unless it already runs.
+- **Chrome DevTools MCP** first for dev work: the page as an accessibility snapshot, console,
+  network, computed styles, performance traces, Lighthouse. Prefer `take_snapshot` over
+  `take_screenshot` when the question is structure or text; the snapshot costs less context.
+- **Claude in Chrome** for clicking through flows behind a login, and for GIF recordings. Load the
+  `claude-in-chrome` skill before the first call.
+- Close every tab you opened once you are done with it.
 
 If one of them fails, report it, then use the matching native tool. A search with no matches is a
 result, not a failure.
