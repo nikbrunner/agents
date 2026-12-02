@@ -117,8 +117,13 @@ previous version?
   network, computed styles, performance traces, Lighthouse. Prefer `take_snapshot` over
   `take_screenshot` when the question is structure or text; the snapshot costs less context.
 - **Claude in Chrome** for clicking through flows behind a login, and for GIF recordings. Load the
-  `claude-in-chrome` skill before the first call.
-- Close every tab you opened once you are done with it.
+  `claude-in-chrome` skill before the first call. Before you rely on it, open a tab and check that
+  it appears in `curl -s 127.0.0.1:<port>/json/list`, with the port `chrome-dev` printed; only
+  that list says which Chrome holds the tab. A freshly started Chrome's extension takes a moment
+  to connect, so retry once.
+- Keep the tabs you open for the session's work, so I can look in on it or point you at something
+  there, and reuse them instead of opening new ones. Close them when that work is finished: the
+  worktree is merged or torn down, or the session hands off or ends.
 
 If one of them fails, report it, then use the matching native tool. A search with no matches is a
 result, not a failure.
