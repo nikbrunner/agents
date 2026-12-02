@@ -53,7 +53,6 @@
       "mcp__plugin_mcp_chrome-devtools__*",
       "mcp__plugin_mcp_exa__*",
       "mcp__linear__*",
-      "mcp__plugin_mcp_atlassian-rovo-mcp__*",
       "mcp__supabase__*",
       "Bash(rex capture *)",
       "Bash(rex ls *)",

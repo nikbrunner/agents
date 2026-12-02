@@ -111,9 +111,6 @@ gpt-6-astra = 4
 [mcp_servers.openaiDeveloperDocs]
 url = "https://developers.openai.com/mcp"
 
-[mcp_servers.atlassian-rovo-mcp]
-url = "https://mcp.atlassian.com/v1/mcp"
-
 [mcp_servers.superlogical]
 url = "https://www.superlogical.com/rex/community-mcp"
 

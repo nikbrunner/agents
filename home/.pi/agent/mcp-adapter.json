@@ -1,9 +1,4 @@
 {
-  "mcpServers": {
-    "atlassian-rovo-mcp": {
-      "directTools": true,
-      "toolPrefix": "short"
-    }
-  },
+  "mcpServers": {},
   "imports": ["claude-code", "claude-desktop"]
 }
