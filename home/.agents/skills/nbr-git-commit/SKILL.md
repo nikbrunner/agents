@@ -21,8 +21,8 @@ verifies. Run directly, this skill does both for one commit. `nbr-git-commit-buc
 review once over the whole working tree, holds one gate for all its buckets, then runs the commit
 half per bucket.
 
-Commit messages are published under the user's name. Apply the voice and anti-AI-ism rules from the
-active agent instructions to the subject and body.
+Commit messages are published under the user's name. Run the `nbr-voice` rewrite pass over the
+subject and body before the gate.
 
 ## Conventions
 

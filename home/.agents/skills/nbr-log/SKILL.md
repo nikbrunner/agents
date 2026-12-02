@@ -40,5 +40,6 @@ Write the work into one `## Development` section, placed right before `## Journa
   `([#22](https://github.com/…/issues/22))`.
 - Work on agent tooling for an employer belongs to that work note; leave it out here.
 
-Copy the shape of the last logged notes. Everything outside `## Development` stays as Nik wrote it.
-Done when every repo in the activity has its bullet in each open day's note.
+Run the `nbr-voice` rewrite pass over the outcomes before they go in. Copy the shape of the last
+logged notes. Everything outside `## Development` stays as Nik wrote it. Done when every repo in the
+activity has its bullet in each open day's note.

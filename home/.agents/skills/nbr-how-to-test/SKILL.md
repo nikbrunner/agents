@@ -13,7 +13,8 @@ metadata:
 # How to Test
 
 Create `HOW_TO_TEST.md` in the project root. It is a handoff for a human tester, not a developer
-test plan.
+test plan. Write it by the `nbr-voice` guide for instructions, and run its rewrite pass before it
+goes out.
 
 ## Before writing
 

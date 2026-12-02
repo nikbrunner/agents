@@ -152,6 +152,6 @@ on the report.
   listed.
 - **Comment**: a comment to post on the PR, written as Nik: short and first person, opening with his
   overall take, the changes as "I'd …" bullets in plain words, without line numbers or diagnosis. It
-  goes inline as a fenced `markdown` draft.
+  goes through the `nbr-voice` rewrite pass, then inline as a fenced `markdown` draft.
 
 An offer is always a question, never a step taken.
