@@ -193,9 +193,9 @@ watches how much runs at once, and at day close offers to tear down sessions who
 which it does only on my yes.
 
 Its half-hourly check-in runs through a hook in a circle's notes repo.
-[`scripts/checkin.py`](home/.agents/skills/nbr-bob/scripts/checkin.py) reads the sessions,
-checkouts, calendar, time-block ledger, PRs and tickets itself. It drops the check-in while I'm
-talking to Bob or when nothing changed, and otherwise hands Bob only what changed.
+[`hooks/checkin.ts`](hooks/checkin.ts) reads the sessions, checkouts, calendar, time-block ledger,
+PRs and tickets itself. It drops the check-in while I'm talking to Bob or when nothing changed, and
+otherwise hands Bob only what changed.
 
 #### A PR review
 
