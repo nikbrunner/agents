@@ -56,6 +56,7 @@ install.sh, symlinks.yml and scripts/ are for Nik's machines, and they replace g
 
 | Folder                     | Holds                                                                             |
 | -------------------------- | --------------------------------------------------------------------------------- |
+| [`hooks`](hooks)           | The logic of every hook, one rule per TypeScript CLI                              |
 | [`mods`](mods)             | Claude Code mods, published as the `nbr` plugin marketplace                       |
 | [`plugins`](plugins)       | Claude Code plugins for my own setup, in the same `nbr` marketplace               |
 | [`statusline`](statusline) | A Claude Code status line for subagents and the hooks that feed it                |

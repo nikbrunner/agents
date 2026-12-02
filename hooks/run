@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs a hook CLI with a fixed Node, whatever Node the current repo pins: run <name|path> [args].
+# A name is a file in this folder (run bulk-stage runs hooks/bulk-stage.ts); a path runs as given.
+# Without mise's lts Node it falls back to the node on PATH.
+
+[ $# -gt 0 ] || {
+    echo "usage: run <name|path> [args]" >&2
+    exit 0
+}
+
+dir=$(dirname "$(realpath "$0")")
+case $1 in
+*/*) file=$1 ;;
+*) file=$dir/$1.ts ;;
+esac
+shift
+
+node="$HOME/.local/share/mise/installs/node/lts/bin/node"
+[ -x "$node" ] || node=node
+exec "$node" "$file" "$@"
