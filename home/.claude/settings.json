@@ -238,6 +238,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/repos/nikbrunner/agents/hooks/run ~/repos/nikbrunner/agents/home/.claude/hooks/big-rocks.ts",
+            "timeout": 25
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [

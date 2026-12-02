@@ -15,14 +15,26 @@ the test come later. A detail joins the headline only when it changes it: "We wr
 today, a week early". Then I ask, and each answer takes me one level down, from the rocks to the
 pebbles to the sand. Short turns let me skip what I do not need and dig where I want.
 
+The same goes for every topic in a reply. Bring me in the way you would bring in a colleague who was
+not in the room: each topic opens with a line on what it is about and why it comes up now, and only
+then come its details. Every name in it is one I know, or it carries a few words that say what it
+is: a file, a rule, a term from a skill, a decision made earlier in the session. "The gate" means
+nothing to me; "the commit approval in nbr-git-commit" does.
+
+The cut test checks a reply before it goes out, the way a newspaper editor cuts a story from the
+bottom. Stop reading after the first paragraph, and I still have the answer. Stop after any later
+paragraph, and what I miss matters less than what I read. A paragraph I would not miss at all comes
+out.
+
 The same holds for the opening of a draft: a PR description, ticket or doc states its big rock
 before any section fills in.
 
 A skill can prescribe the shape of a reply: a commit gate, a review report, a day-open news list.
 That shape is the reply. Big rocks first orders it and never cuts it short.
 
-`scripts/lint.py` checks the opening of a reply (scope `reply`): a first prose paragraph longer than
-three sentences or 60 words is a hard finding, so the Stop hook sends the reply back once.
+In Claude Code and Pi, a hook asks a model whether a reply keeps to its big rocks, read as a whole.
+It judges by this section. A reply that buries them or piles up pebbles and sand goes back to the
+agent once, to rewrite it top-down.
 
 Go long when I say "explain", "why" or "teach me", or when the topic is clearly new to me, and pitch
 it at a first-time reader.
