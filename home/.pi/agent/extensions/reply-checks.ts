@@ -1,5 +1,5 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { askClaude, judge, sendBack } from "../../../../hooks/big-rocks.ts";
+import { askClaude, judge, sendBack, writeLog } from "../../../../hooks/big-rocks.ts";
 import { lint, loadRules, reason } from "../../../../hooks/lib/voice.ts";
 import { bareKeys, loadProjects, reason as ticketReason } from "../../../../hooks/ticket-titles.ts";
 import { checks } from "../../../../hooks/voice.ts";
@@ -29,6 +29,7 @@ const safely = async (check: () => string | null | Promise<string | null>): Prom
 export function replyChecks(
 	projects: () => string[] = loadProjects,
 	ask: (question: string) => Promise<string> = askClaude,
+	log: typeof writeLog = () => {},
 ) {
 	return (pi: ExtensionAPI): void => {
 		let sentBack = false;
@@ -37,7 +38,7 @@ export function replyChecks(
 			sentBack = false;
 			prompt = event.messageType === "user" ? (event.prompt ?? "") : null;
 		});
-		pi.on("agent_before_settle", async (event) => {
+		pi.on("agent_before_settle", async (event, ctx) => {
 			if (sentBack || event.outcome !== "completed") return;
 			const reply = replyText(event.context.contextMessages as Message[]);
 			if (!reply.trim()) return;
@@ -50,7 +51,9 @@ export function replyChecks(
 				prompt === null
 					? null
 					: await safely(async () => {
-							const finding = await judge(prompt ?? "", reply, ask);
+							const finding = await judge(prompt ?? "", reply, ask, (judged) =>
+								log({ ...judged, model: ctx?.model?.id ?? null }),
+							);
 							return finding ? sendBack(finding.use) : null;
 						}),
 			].filter((why) => why !== null);
@@ -67,4 +70,4 @@ export function replyChecks(
 	};
 }
 
-export default replyChecks();
+export default replyChecks(loadProjects, askClaude, writeLog);

@@ -62,10 +62,52 @@ export function turnStart(path: string): string | null {
   return null;
 }
 
+// Every text the assistant wrote in the latest turn, oldest first, joined: the reply as Nik reads
+// it, with the text before each tool call included.
+export function turnReply(path: string): string {
+  const texts: string[] = [];
+  for (const line of readFileSync(path, "utf8").split("\n").reverse()) {
+    let entry: Entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (entry.type === "assistant") {
+      const content = entry.message?.content;
+      for (const block of [...(Array.isArray(content) ? content : [])].reverse()) {
+        if (block?.type === "text" && block.text?.trim()) texts.push(block.text.trim());
+      }
+      continue;
+    }
+    const text = userText(entry);
+    if (text === null || WITHIN_TURN.some((opening) => text.startsWith(opening))) continue;
+    if (entry.isMeta && fromNik(text)) continue;
+    break;
+  }
+  return texts.reverse().join("\n\n");
+}
+
+// The model of the latest assistant entry, or null when the transcript holds none.
+export function lastModel(path: string): string | null {
+  for (const line of readFileSync(path, "utf8").split("\n").reverse()) {
+    try {
+      const entry: Entry = JSON.parse(line);
+      if (entry.type === "assistant" && entry.message?.model) return entry.message.model;
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+
 type Entry = {
   type?: string;
   isMeta?: boolean;
-  message?: { content?: string | { type?: string; text?: string; name?: string; input?: any }[] };
+  message?: {
+    model?: string;
+    content?: string | { type?: string; text?: string; name?: string; input?: any }[];
+  };
 };
 
 // Walks back from the end: tool results, meta entries and injected prompts are skipped, and the

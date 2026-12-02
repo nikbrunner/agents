@@ -33,8 +33,8 @@ A skill can prescribe the shape of a reply: a commit gate, a review report, a da
 That shape is the reply. Big rocks first orders it and never cuts it short.
 
 In Claude Code and Pi, a hook asks a model whether a reply keeps to its big rocks, read as a whole.
-It judges by this section. A reply that buries them or piles up pebbles and sand goes back to the
-agent once, to rewrite it top-down.
+It judges by this section, twice side by side. A reply both runs find burying its big rocks or
+piling up pebbles and sand goes back to the agent once, to rewrite it top-down.
 
 Go long when I say "explain", "why" or "teach me", or when the topic is clearly new to me, and pitch
 it at a first-time reader.

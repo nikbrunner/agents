@@ -180,8 +180,9 @@ file paths. In Claude Code four hooks keep it in force. `voice-context` puts the
 conversation guide in context at session start and after compaction. `voice-reminder` adds a short
 checklist to every prompt. `voice` sends a reply back when it has a hard finding, and `voice-docs`
 does the same for the Markdown an agent writes. A fifth, `big-rocks` at the end of a turn, asks
-Sonnet whether the reply as a whole keeps to its big rocks and sends it back once when it doesn't.
-Pi runs the same checks through its extensions.
+Sonnet twice, side by side, whether the reply as a whole keeps to its big rocks, and sends it back
+once when both runs say it doesn't. It logs every verdict with the session's model to the
+git-ignored `logs/big-rocks.jsonl`. Pi runs the same checks through its extensions.
 
 #### A day with Bob
 

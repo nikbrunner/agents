@@ -7,6 +7,9 @@ __pycache__/
 
 /home/.claude/claude-memories/
 
+# Hook logs: they quote replies, and this repo is public
+/logs/
+
 # Skill links created by install.sh and by other repos (~/.agents links to home/.agents)
 /home/.agents/skills/text-to-speech
 /home/.agents/skills/terminal-browser

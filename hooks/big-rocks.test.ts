@@ -1,7 +1,27 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { test } from "vite-plus/test";
-import { judge, question, rule, verdict } from "./big-rocks.ts";
+import { judge, question, rule, verdict, writeLog } from "./big-rocks.ts";
+
+test("the log gets one JSON line per judged reply, with time and repo", () => {
+  const path = pathToFileURL(
+    join(mkdtempSync(join(tmpdir(), "big-rocks-log-")), "logs", "b.jsonl"),
+  );
+  writeLog({ verdicts: ["pass", "pass"], sent_back: false, model: "m" }, path);
+  writeLog({ verdicts: ["fail", "fail"], sent_back: true, reason: "r", model: null }, path);
+  const lines = readFileSync(path, "utf8")
+    .trim()
+    .split("\n")
+    .map((l) => JSON.parse(l));
+  assert.equal(lines.length, 2);
+  assert.match(lines[0].time, /^\d{4}-\d\d-\d\dT/);
+  assert.equal(lines[0].repo, "agents");
+  assert.deepEqual(lines[1].verdicts, ["fail", "fail"]);
+});
 
 const answer = (text: string) => async () => text;
 

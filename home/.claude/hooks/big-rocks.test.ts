@@ -56,6 +56,85 @@ test("a pass, an empty reply, a missing transcript, a continued turn and a faili
   );
 });
 
+test("the judge reads every text of the turn, the text before a tool call included", async () => {
+  const turn = join(root, "turn.jsonl");
+  writeFileSync(
+    turn,
+    [
+      { type: "user", message: { content: "Were these reviewed?" } },
+      {
+        type: "assistant",
+        message: {
+          content: [
+            { type: "text", text: "No, they were not." },
+            { type: "tool_use", name: "Agent", input: {} },
+          ],
+        },
+      },
+      { type: "user", message: { content: [{ type: "tool_result", content: "launched" }] } },
+      { type: "assistant", message: { content: [{ type: "text", text: "The review runs." }] } },
+    ]
+      .map((e) => JSON.stringify(e))
+      .join("\n"),
+  );
+  let asked = "";
+  const run = (last: string) =>
+    answer({ transcript_path: turn, last_assistant_message: last }, async (question) => {
+      asked = question;
+      return '{"ok": true}';
+    });
+  await run("The review runs.");
+  assert.match(asked, /<reply>\nNo, they were not\.\n\nThe review runs\.\n<\/reply>/);
+  await run("A text the transcript lacks.");
+  assert.match(asked, /The review runs\.\n\nA text the transcript lacks\.\n<\/reply>/);
+});
+
+test("two judges run, the reply goes back only when both fail it, and each run is logged with the model", async () => {
+  const withModel = join(root, "model.jsonl");
+  writeFileSync(
+    withModel,
+    [
+      { type: "user", message: { content: "Why does the build fail?" } },
+      {
+        type: "assistant",
+        message: { model: "claude-test-1", content: [{ type: "text", text: "x" }] },
+      },
+    ]
+      .map((e) => JSON.stringify(e))
+      .join("\n"),
+  );
+  const logged: unknown[] = [];
+  const split = () => {
+    let n = 0;
+    return async () => (n++ === 0 ? FAIL : '{"ok": true}');
+  };
+  const run = (ask: () => Promise<string>) =>
+    answer({ ...payload, transcript_path: withModel }, ask, (entry) => logged.push(entry));
+  assert.equal(await run(split()), null);
+  assert.equal(await run(async () => FAIL), REASON);
+  assert.equal(
+    await run(async () => {
+      throw new Error("timed out");
+    }),
+    null,
+  );
+  assert.deepEqual(logged, [
+    {
+      verdicts: ["fail", "pass"],
+      sent_back: false,
+      reason: "Lead with the cause.",
+      model: "claude-test-1",
+    },
+    {
+      verdicts: ["fail", "fail"],
+      sent_back: true,
+      reason: "Lead with the cause.",
+      model: "claude-test-1",
+    },
+    { verdicts: ["error", "error"], sent_back: false, model: "claude-test-1" },
+  ]);
+});
+
 test("a turn an agent's hand-back started is not judged", async () => {
   const handBack = join(root, "hand-back.jsonl");
   writeFileSync(
