@@ -3,9 +3,7 @@ common:
   # account (see cc() in dots' .zshrc), sharing the same
   # AGENTS.md/agents/settings/skills as the primary ~/.claude. Its hooks
   # dir (~/.claude-work/hooks) is a manual home->home symlink to
-  # ~/.claude/hooks, not managed here — ~/.claude/hooks/enforce is itself
-  # a wildcard-expanded target, not a single repo source, so it
-  # can't be listed as a second target above without re-triggering it.
+  # ~/.claude/hooks, not managed here.
   home/.config/rpiv-advisor/advisor.json: ~/.config/rpiv-advisor/advisor.json
   # Pi keeps its sessions, credentials and caches in ~/.pi, so only its
   # config is linked.
@@ -31,7 +29,6 @@ common:
     - ~/.claude-work/keybindings.json
   home/.agents: ~/.agents
   home/repos/nikbrunner/AGENTS.md: ~/repos/nikbrunner/AGENTS.md
-  "home/.claude/hooks/enforce/*": ~/.claude/hooks/enforce
   home/.local/bin/claude-hooks: ~/.local/bin/claude-hooks
   home/.local/bin/claude-account-label: ~/.local/bin/claude-account-label
   home/.local/bin/claude-cache-countdown: ~/.local/bin/claude-cache-countdown

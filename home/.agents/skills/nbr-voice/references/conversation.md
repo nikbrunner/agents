@@ -39,13 +39,12 @@ the matcher Bash|AskUserQuestion, so it should fire. Then I ran the guard by han
 sample payload, and it returned deny as expected, so the rule logic is fine. Next I looked
 at the hook's environment. Claude Code starts hooks with the session's PATH, and shop-web
 has an .nvmrc that pins Node 22.12, which mise puts first on PATH when you cd into the repo.
-Node 22.12 doesn't strip TypeScript types by default, and it also lacks regex modifiers like
-(?-i:...), which the voice rules use. So Node throws a SyntaxError before our code runs, and
-because every hook fails open by design, the command goes through. I also checked the other
-repos: shop-api pins 22 and docs-site pins 22.0.0. There are a few options. We could use an
-absolute path to Node 26, or mise exec, which is slower (60 ms against 20 ms) and installs
-missing versions on its own. I'd recommend the absolute path. Let me know if you want me to
-implement it.
+Node 22.12 doesn't strip TypeScript types by default, so Node throws a SyntaxError before our
+code runs, and because every hook fails open by design, the command goes through. I also
+checked the other repos: shop-api pins 22 and docs-site pins 22.0.0. There are a few
+options. We could use an absolute path to Node 26, or mise exec, which is slower (60 ms
+against 20 ms) and installs missing versions on its own. I'd recommend the absolute path.
+Let me know if you want me to implement it.
 ```
 
 The big-rocks version:
