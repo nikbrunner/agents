@@ -8,8 +8,8 @@ describe.
 - What goes into a question: the asks this skill names elsewhere, decisions that block work, and the
   yes a draft waits on.
 - A draft that waits for a yes (ticket, PR text, commit message) goes into the reply as a fenced
-  block. The same reply ends by asking for the yes in prose. No tool call follows the draft,
-  since text before a tool call shows only as a summary.
+  block. The same reply ends by asking for the yes in prose. No tool call follows the draft, since
+  text before a tool call shows only as a summary.
 - Chat carries reports and drafts. A question goes to chat only when it wants more than one line or
   a screenshot back. News never goes into a question.
 

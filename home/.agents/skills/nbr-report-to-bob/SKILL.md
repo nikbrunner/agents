@@ -20,8 +20,8 @@ same Claude config dir, and Bob runs on one config for all of Nik's work, so a s
 account does not see it there.
 
 Not listed and `REX_BLOCK` is set: find it in Rex, as `nbr-intercom` describes under "Find the
-peer": the Rex pane labelled `Bob`, whose status line shows `[Bob]`. None of
-these finds it: tell Nik, and give him the report as text to paste there instead.
+peer": the Rex pane labelled `Bob`, whose status line shows `[Bob]`. None of these finds it: tell
+Nik, and give him the report as text to paste there instead.
 
 ## 2. Write the report
 

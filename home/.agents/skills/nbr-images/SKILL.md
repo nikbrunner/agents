@@ -3,7 +3,8 @@ name: nbr-images
 description:
   Generate or edit images with FLUX through the Black Forest Labs MCP, such as covers, artwork,
   wallpapers and illustrations. Use when Nik wants an image made, changed or restyled.
-compatibility: The FLUX MCP (https://mcp.bfl.ai); the claudia MCP (https://claudia.gallery/mcp) for Claudia.
+compatibility:
+  The FLUX MCP (https://mcp.bfl.ai); the claudia MCP (https://claudia.gallery/mcp) for Claudia.
 ---
 
 # Images

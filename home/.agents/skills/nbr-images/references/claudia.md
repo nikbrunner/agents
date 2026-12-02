@@ -1,8 +1,8 @@
 # Claudia
 
-Claudia is the open AI pop-star character of claudia.gallery. The `claudia` MCP holds her canon, public
-and read-only: `claudia_canon` gives her constants, her looks and the never-list, and `get_record`
-gives how each film made its images. The canon's never-list holds here too.
+Claudia is the open AI pop-star character of claudia.gallery. The `claudia` MCP holds her canon,
+public and read-only: `claudia_canon` gives her constants, her looks and the never-list, and
+`get_record` gives how each film made its images. The canon's never-list holds here too.
 
 Our Claudia keeps the canon's hair, streak and clip, with a rounder, softer face than the canon's
 face sheet. That face lives in the two sheets below, not in words.
