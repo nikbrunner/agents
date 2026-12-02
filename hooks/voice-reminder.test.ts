@@ -13,6 +13,7 @@ test("the cli prints the reminder and exits 0", () => {
 });
 
 test("the reminder names the voice rules", () => {
-  assert.match(REMINDER, /^nbr-voice: big rocks first/);
+  assert.match(REMINDER, /^nbr-voice, before you send:\n- Big rocks first/);
+  assert.match(REMINDER, /Cut test/);
   assert.match(REMINDER, /rewrite pass\.$/);
 });
