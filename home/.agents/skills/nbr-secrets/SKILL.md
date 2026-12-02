@@ -33,6 +33,8 @@ A Pass lookup takes a few seconds. Give each Codex MCP entry that resolves a sec
 
 - Never export a secret globally: no shell rc, no mise `[env]`, no launchd.
 - Never write a secret's value into a tracked file.
-- Never print a secret. Check it by length, `grep -c` or comparison.
+- Never print a secret. Check it by length, `grep -c` or comparison. A command that carries a secret
+  prints only what it parsed from the response body: headers, verbose output and curl's effective
+  URL can all carry the secret.
 - A redacting filter is no exception for files that hold secrets. Pattern-based redaction misses
   formats.
