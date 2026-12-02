@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { replyChecks, replyText } from "../reply-checks.ts";
+import { replyChecks, replyText, turnText } from "../reply-checks.ts";
 
 type Handler = (event: object, ctx: object) => Promise<unknown> | unknown;
 type Result = { entries: { customType: string; content: string }[]; continue: boolean } | undefined;
@@ -50,6 +50,21 @@ test("the reply is the text blocks of the last assistant message", () => {
 		"a\nb",
 	);
 	assert.equal(replyText([{ role: "user", content: "x" }]), "");
+});
+
+test("the turn is every assistant text since the last user message", () => {
+	const text = (t: string) => ({ type: "text", text: t });
+	assert.equal(
+		turnText([
+			{ role: "assistant", content: [text("old")] },
+			{ role: "user", content: "Question" },
+			{ role: "assistant", content: [text("a"), { type: "toolCall" }] },
+			{ role: "toolResult", content: [text("out")] },
+			{ role: "assistant", content: [{ type: "thinking" }, text("b")] },
+		]),
+		"a\n\nb",
+	);
+	assert.equal(turnText([{ role: "user", content: "x" }]), "");
 });
 
 test("a hard voice finding and a bare key go back once in one message, after earlier entries", async () => {

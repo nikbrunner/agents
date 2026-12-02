@@ -6,13 +6,28 @@ import { checks } from "../../../../hooks/voice.ts";
 
 type Message = { role?: string; content?: unknown };
 
+const textOf = (message: Message | undefined): string =>
+	Array.isArray(message?.content)
+		? message.content
+				.filter((block) => block?.type === "text")
+				.map((block) => block.text ?? "")
+				.join("\n")
+		: "";
+
 export function replyText(messages: readonly Message[]): string {
-	const reply = messages.findLast((m) => m.role === "assistant");
-	if (!Array.isArray(reply?.content)) return "";
-	return reply.content
-		.filter((block) => block?.type === "text")
-		.map((block) => block.text ?? "")
-		.join("\n");
+	return textOf(messages.findLast((m) => m.role === "assistant"));
+}
+
+// Every assistant text since the last user message: the reply as Nik reads it, with the text before
+// each tool call included.
+export function turnText(messages: readonly Message[]): string {
+	const start = messages.findLastIndex((m) => m.role === "user") + 1;
+	return messages
+		.slice(start)
+		.filter((m) => m.role === "assistant")
+		.map(textOf)
+		.filter((text) => text.trim())
+		.join("\n\n");
 }
 
 const safely = async (check: () => string | null | Promise<string | null>): Promise<string | null> => {
@@ -24,8 +39,8 @@ const safely = async (check: () => string | null | Promise<string | null>): Prom
 };
 
 // Checks the run's final reply for voice, bare ticket keys and, on a run Nik's prompt started,
-// whether it keeps to its big rocks. A finding sends the reply back once per run, as Claude's Stop
-// hooks do with stop_hook_active.
+// whether the run's whole text keeps to its big rocks. A finding sends the reply back once per
+// run, as Claude's Stop hooks do with stop_hook_active.
 export function replyChecks(
 	projects: () => string[] = loadProjects,
 	ask: (question: string) => Promise<string> = askClaude,
@@ -51,7 +66,8 @@ export function replyChecks(
 				prompt === null
 					? null
 					: await safely(async () => {
-							const finding = await judge(prompt ?? "", reply, ask, (judged) =>
+							const turn = turnText(event.context.contextMessages as Message[]);
+							const finding = await judge(prompt ?? "", turn, ask, (judged) =>
 								log({ ...judged, model: ctx?.model?.id ?? null }),
 							);
 							return finding ? sendBack(finding.use) : null;
