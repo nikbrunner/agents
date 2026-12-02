@@ -62,14 +62,20 @@ Report to <this session's name> with SendMessage: "On it" when you start, the ha
 The last line goes in only when both sides run Claude Code under the same config dir; this session's
 name is the first line of `ListAgents`.
 
-Take the first pane of the session's first tab whose foreground is a shell with an empty prompt
-(`rex block ls -s "$session" --json`, `rex block call … process`, `rex capture`); none: ask the
-user. Type one line into it:
+Start the agent in the session's Agents tab, never in Edit or Shells. Find the tab with
+`rex window ls -s "$session" --json` (the window labelled `Agents`); a pane sits in it when its
+`window_id` in `rex block ls -s "$session" --json` matches. Take the tab's first pane whose
+foreground is a shell with an empty prompt (`rex block call … process`, `rex capture`). None idle:
+split a new pane in the Agents tab (the `rex` skill has the command) and type the line there. Type
+one line into the pane:
 
 ```sh
 line="claude -n '$name' \"\$(cat '$brief')\""    # with config_dir: env CLAUDE_CONFIG_DIR='$config_dir' claude …; Pi or Codex: $harness "$(cat '$brief')"
 rex send -s "$session" -b "$block" "$line" && rex send-key -s "$session" -b "$block" Enter
 ```
+
+Pass `config_dir` as an absolute path: the shell leaves a `~` after `=` unexpanded in `env`, and the
+agent then starts with an empty config.
 
 Check with `rex capture -s "$session" -b "$block" | tail -25`: a denial or dialog goes back to the
 user word for word. Return the session, pane and name, and leave the worker alone.
