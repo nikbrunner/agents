@@ -25,7 +25,8 @@ describe.
   Nik, "it" the worker, Bob by name. A worker's approvals are asked as a question about the worker:
   "PR 54 worker: may it commit and push alone?"
 - The recommended option comes first and says "(Recommended)".
-- A gate offers useful variants as options: "Commit", "Commit with the fixes", "Change it".
+- A commit gate follows `nbr-git-commit`: the commit in the reply, then the question in prose, with
+  no tool call after it.
 
 ## Asking through the Rex palette
 

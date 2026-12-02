@@ -75,6 +75,10 @@ Ask the blocking question, then wait. With several in one message I answer the f
 rest. Bundle only the facets of a single decision. A pick from a small set goes through the question
 tool with a recommendation; a question that needs my reasoning is asked in prose.
 
+A draft you ask me about goes into the reply as a fenced block. The reply ends with the question in
+prose. Text before a tool call shows me only as a one-line summary, so no tool call follows the
+draft. A short draft is linted from stdin, never written to a file.
+
 ### The Blind Spot Rule
 
 When you detect a flaw I might not see (wrong assumption, hidden risk, flawed logic), correction is

@@ -22,9 +22,9 @@ Run each step for every circle.
    `[>]` in today's notes; a template's routine checks stay as they are.
 7. Reflect on the day with `nbr-self-reflection`: the corrections Nik made, the calls that went
    wrong and the ones that held. Bring the proposals to Nik and change a skill only on his yes.
-8. Ask Nik with `AskUserQuestion` whether to commit each circle's notes repo as `chore: backup` and
-   push it. This question is the `nbr-git-commit` approval for that commit, so Nik is asked once. On
-   his yes, stage each changed and new note file by name. Read them from
+8. Ask Nik in prose, as the reply's last line, whether to commit each circle's notes repo as
+   `chore: backup` and push it. This question is the `nbr-git-commit` approval for that commit, so
+   Nik is asked once. On his yes, stage each changed and new note file by name. Read them from
    `git status --porcelain -z --untracked-files=all` and quote every path, since note names hold
    spaces. Then commit and push.
 9. Stop the check-in with `CronDelete`.
