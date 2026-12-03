@@ -97,7 +97,7 @@ test("a meeting before the next run reaches Bob with checkin.md and the digest",
   assert.match(context, /^# Bob check-in/);
   assert.match(
     context,
-    /Check-in digest, 10:00, next run about 10:30\.\nReview runs until 10:40\.\nFlags:\n- meeting: 10:10 Standup starts before the next run$/,
+    /Check-in digest, 10:00, next run about 11:00\.\nReview runs until 10:40\.\nFlags:\n- meeting: 10:10 Standup starts before the next run$/,
   );
 });
 

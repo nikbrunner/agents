@@ -67,7 +67,7 @@ test("meetings leave out Bob's blocks and AFK time", () => {
 });
 
 test("a meeting is soon when it starts after now and by the next run", () => {
-  const events = [event("now", 0, 10), event("edge", 30, 40), event("later", 31, 40)];
+  const events = [event("now", 0, 10), event("edge", 60, 70), event("later", 61, 70)];
   assert.deepEqual(
     meetingSoon(T, events).map((e) => e.title),
     ["edge"],

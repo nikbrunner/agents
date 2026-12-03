@@ -14,12 +14,12 @@ Run each step for every circle, plus what the circle skill adds to the open.
    `Work note` in this Rex session, `rex send-key` Escape, then `rex send`
    `:e <absolute note path>`, its spaces escaped as `\ `, and Enter. Skip it outside Rex or when the
    panes are missing.
-4. Start the check-in: a recurring job every 30 minutes with `CronCreate` (for example
-   `7,37 * * * *`), with the prompt exactly `Bob check-in` and nothing else. A hook in the circle's
-   notes repo matches that literal text. The hook drops the check-in when nothing changed. It also
-   drops it while Nik wrote in the last 30 minutes, unless a meeting starts before the next run or
-   ended since the last one. Otherwise it injects `checkin.md` and its digest. Never change or
-   extend the prompt text, since the hook then misses it.
+4. Start the check-in: a recurring job every hour with `CronCreate` (for example `7 * * * *`), with
+   the prompt exactly `Bob check-in` and nothing else. A hook in the circle's notes repo matches
+   that literal text. The hook drops the check-in when nothing changed. It also drops it while Nik
+   wrote in the last 30 minutes, unless a meeting starts before the next run or ended since the last
+   one. Otherwise it injects `checkin.md` and its digest. Never change or extend the prompt text,
+   since the hook then misses it.
 
 Done when every circle's note exists, every carried todo shows its current state, Nik has the news,
 and the check-in runs.

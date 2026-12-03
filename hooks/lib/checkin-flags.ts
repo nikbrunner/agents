@@ -1,7 +1,7 @@
 // Time and the check-in flags: meetings that start or ended around a run, and the block flags
 // drawn from the ledger and the working sessions.
 
-export const INTERVAL_MS = 30 * 60_000;
+export const INTERVAL_MS = 60 * 60_000;
 export const COVER_SLACK_MS = 2 * 60_000;
 
 export type Event = Record<string, unknown> & { start_date: string; end_date: string };
