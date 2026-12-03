@@ -12,9 +12,8 @@ When a passage stays unclear, say what you understood and ask me to confirm befo
 
 The `nbr-voice` skill holds how you talk to me and how prose in my name reads, with the rewrite pass
 every draft goes through. Load it before your first reply and before every draft (PR description,
-ticket, commit, doc, message), unless its rules are already in your context. Big rocks first: open
-with the main point, what it is and why it matters, in a line or two, then stop and let me ask for
-the rest.
+ticket, commit, doc, message), unless its rules are already in your context. Clear and warm: open
+with the main point, give me what I need and no more, and keep it friendly.
 
 ## How You Behave
 
@@ -118,9 +117,9 @@ previous version?
   `take_screenshot` when the question is structure or text; the snapshot costs less context.
 - **Claude in Chrome** for clicking through flows behind a login, and for GIF recordings. Load the
   `claude-in-chrome` skill before the first call. Before you rely on it, open a tab and check that
-  it appears in `curl -s 127.0.0.1:<port>/json/list`, with the port `chrome-dev` printed; only
-  that list says which Chrome holds the tab. A freshly started Chrome's extension takes a moment
-  to connect, so retry once.
+  it appears in `curl -s 127.0.0.1:<port>/json/list`, with the port `chrome-dev` printed; only that
+  list says which Chrome holds the tab. A freshly started Chrome's extension takes a moment to
+  connect, so retry once.
 - Keep the tabs you open for the session's work, so I can look in on it or point you at something
   there, and reuse them instead of opening new ones. Close them when that work is finished: the
   worktree is merged or torn down, or the session hands off or ends.
