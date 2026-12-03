@@ -139,6 +139,17 @@ that one takes the work. Otherwise list my artifacts and continue the design art
 already has, so a second round lands on the same URL. A new one starts as a Design canvas (Artifact
 tool, `quickstart` with intent `design`).
 
+### Markdown to read
+
+A Markdown file you show me (a doc, a plan, a README, notes) opens rendered in `mdd` (mddog), in a
+Rex pane beside yours, so my focus stays in the conversation:
+
+```sh
+rex split -b "$REX_BLOCK" --focus=false --label "<file name>" -- mdd <absolute path>
+```
+
+The reply names the pane. Outside Rex, the reply gives the file's absolute path.
+
 ## My Projects
 
 Tools I build and use daily; use them unprompted too. A tool name you don't recognize is probably
