@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "vite-plus/test";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { replyChecks, replyText, turnText } from "../reply-checks.ts";
+import { replyChecks, replyText } from "../reply-checks.ts";
 
 type Handler = (event: object, ctx: object) => Promise<unknown> | unknown;
 type Result = { entries: { customType: string; content: string }[]; continue: boolean } | undefined;
 
 const PASS = async () => '{"ok": true}';
-const extension = (projects = () => ["PROJ"], ask = PASS) => {
+const extension = (projects = () => ["PROJ"], ask: (question: string) => Promise<string> = PASS) => {
 	const handlers: Record<string, Handler> = {};
 	replyChecks(projects, ask)({ on: (name: string, h: Handler) => (handlers[name] = h) } as unknown as ExtensionAPI);
 	return handlers;
@@ -52,21 +52,6 @@ test("the reply is the text blocks of the last assistant message", () => {
 	assert.equal(replyText([{ role: "user", content: "x" }]), "");
 });
 
-test("the turn is every assistant text since the last user message", () => {
-	const text = (t: string) => ({ type: "text", text: t });
-	assert.equal(
-		turnText([
-			{ role: "assistant", content: [text("old")] },
-			{ role: "user", content: "Question" },
-			{ role: "assistant", content: [text("a"), { type: "toolCall" }] },
-			{ role: "toolResult", content: [text("out")] },
-			{ role: "assistant", content: [{ type: "thinking" }, text("b")] },
-		]),
-		"a\n\nb",
-	);
-	assert.equal(turnText([{ role: "user", content: "x" }]), "");
-});
-
 test("a hard voice finding and a bare key go back once in one message, after earlier entries", async () => {
 	const handlers = extension();
 	const result = await settle(handlers, "We leverage the cache for PROJ-42 and #42.");
@@ -91,13 +76,39 @@ test("a clean reply, an advisory finding alone, an aborted or failed run and an 
 	assert.equal(await settle(handlers, "  "), undefined);
 });
 
-test("a big-rocks verdict sends back a run Nik started, and only that kind of run", async () => {
+test("a clear-and-warm verdict sends back a run Nik started, and only that kind of run", async () => {
 	const handlers = extension(undefined, async () => '{"ok": false, "reason": "Lead with the cause."}');
 	await handlers.before_agent_start({ messageType: "custom" }, {});
 	assert.equal(await settle(handlers, "The build fails on a missing import."), undefined);
 	await handlers.before_agent_start({ messageType: "user", prompt: "Why does the build fail?" }, {});
 	const result = await settle(handlers, "Some context first.\n\nThe build fails on a missing import.");
-	assert.match(result!.entries[1].content, /^Big rocks first \(nbr-voice\): Lead with the cause\. Rewrite the reply/);
+	assert.match(result!.entries[1].content, /^Clear and warm \(nbr-voice\): Lead with the cause\. Rewrite the reply/);
+});
+
+test("the judge reads the final reply, not the texts before a tool call", async () => {
+	let asked = "";
+	const handlers = extension(undefined, async (question) => {
+		asked = question;
+		return '{"ok": true}';
+	});
+	await handlers.before_agent_start({ messageType: "user", prompt: "Were these reviewed?" }, {});
+	await handlers.agent_before_settle(
+		{
+			entries: [],
+			outcome: "completed",
+			context: {
+				contextMessages: [
+					{ role: "user", content: "Were these reviewed?" },
+					{ role: "assistant", content: [{ type: "text", text: "No, they were not." }, { type: "toolCall" }] },
+					{ role: "toolResult", content: [{ type: "text", text: "launched" }] },
+					{ role: "assistant", content: [{ type: "text", text: "The review runs." }] },
+				],
+			},
+		},
+		{},
+	);
+	assert.match(asked, /<reply>\nThe review runs\.\n<\/reply>/);
+	assert.doesNotMatch(asked, /No, they were not/);
 });
 
 test("a throwing check fails open while the other still reports", async () => {
