@@ -2,9 +2,11 @@ import { expect, test } from "claude-code/testing";
 
 import {
   byNumericName,
+  clock,
   describeCall,
   editDelta,
   fileTree,
+  keepwarmDeadline,
   oneLine,
   parseGit,
   planName,
@@ -15,6 +17,17 @@ test("prettyModel names the model like the status line", async () => {
   expect(prettyModel("claude-opus-5-5[1m]")).toBe("Opus 5.5 (1M context)");
   expect(prettyModel("claude-sonnet-5-5")).toBe("Sonnet 5.5");
   expect(prettyModel("custom")).toBe("custom");
+});
+
+test("keepwarmDeadline reads this session's window from the cache-tax store", async () => {
+  const store = JSON.stringify({ "deadline:a": 5, "deadline:b": 7, always: true });
+  expect(keepwarmDeadline(store, "a")).toBe(5);
+  expect(keepwarmDeadline(store, "c")).toBeUndefined();
+  expect(keepwarmDeadline("{half", "a")).toBeUndefined();
+});
+
+test("clock prints the local wall time", async () => {
+  expect(clock(new Date(2026, 11, 3, 8, 5).getTime())).toBe("08:05");
 });
 
 test("parseGit spots a worktree", async () => {

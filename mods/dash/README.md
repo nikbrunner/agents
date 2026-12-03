@@ -36,6 +36,10 @@ that login.
 The cache row counts down from one hour, so it matches `"promptCacheTtl": "1h"`. With another cache
 setting, the countdown is off.
 
+While the cache-tax plugin's `/keepwarm` window runs and the cache is warm, the row adds
+`kept warm until HH:MM`, read from cache-tax's store file under the plugins folder of Claude's
+config directory.
+
 ## Cost
 
 The one-line summaries come from small Haiku calls during the session, billed to the Claude account

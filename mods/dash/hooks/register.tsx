@@ -12,11 +12,13 @@ import {
   bar,
   byNumericName,
   clip,
+  clock,
   describeCall,
   editDelta,
   duration,
   fileTree,
   heat,
+  keepwarmDeadline,
   oneLine,
   parseGit,
   planName,
@@ -186,6 +188,18 @@ async function refreshTasks($: EngineInterface) {
     } catch {}
   }
   await update($, tasks, () => list);
+}
+
+// cache-tax keeps this session's keepwarm window in its own store file under `deadline:<session id>`.
+async function refreshKeepwarm($: EngineInterface) {
+  const dir = `${configDir}/plugins/store`;
+  let keptUntil: number | undefined;
+  try {
+    const sid = await $.session.id();
+    const file = (await $.fs.list(dir)).find((f) => f.name.startsWith("cache-tax_"));
+    if (file) keptUntil = keepwarmDeadline(await $.fs.read(`${dir}/${file.name}`), sid);
+  } catch {}
+  await update($, cache, (c) => (c.keptUntil === keptUntil ? c : { ...c, keptUntil }));
 }
 
 async function loadAgent($: EngineInterface) {
@@ -371,6 +385,7 @@ export const register: Register = (on) => {
     void refreshTasks($);
     void refreshUsage($);
     void refreshStyle($);
+    void refreshKeepwarm($);
     $.clock.every(1000, () => {
       void update($, tick, (n) => n + 1);
       void pollGit($);
@@ -418,11 +433,23 @@ export const register: Register = (on) => {
         const wasWarm = c.lastAt !== undefined && at - c.lastAt < CACHE_TTL_MS;
         const isMiss = wasWarm && u.cache_read_input_tokens === 0;
         return {
+          ...c,
           hit: total > 0 ? u.cache_read_input_tokens / total : c.hit,
           lastAt: at,
           misses: c.misses + (isMiss ? 1 : 0),
         };
       });
+    }
+    return result;
+  });
+
+  // A fork reads the main thread's cache entry, so any plugin's fork, a keepwarm ping included, restarts its hour.
+  on("model.fork", async ($, e, next) => {
+    const result = await next(e);
+    const reply = result.value;
+    if (reply?.isAnswered && reply.usage.cache_read_input_tokens > 0) {
+      const at = await $.clock.now();
+      await update($, cache, (c) => ({ ...c, lastAt: at }));
     }
     return result;
   });
@@ -493,7 +520,14 @@ export const register: Register = (on) => {
       void refreshTitle($);
       void refreshWork($);
       void refreshStyle($);
+      void refreshKeepwarm($);
     }
+    return result;
+  });
+
+  on("command.run", { command: "keepwarm" }, async ($, e, next) => {
+    const result = await next(e);
+    void refreshKeepwarm($);
     return result;
   });
 
@@ -581,6 +615,10 @@ async function draw(
   const at = await $.clock.now();
   const done = tk.filter((x) => x.status === "completed").length;
   const isCacheWarm = c.lastAt !== undefined && at - c.lastAt < CACHE_TTL_MS;
+  const keptWarm =
+    isCacheWarm && c.keptUntil !== undefined && c.keptUntil > at
+      ? ` · kept warm until ${clock(c.keptUntil)}`
+      : "";
 
   const LABEL = 9;
   const kv = (
@@ -802,6 +840,7 @@ async function draw(
                     {isCacheWarm && c.lastAt
                       ? `expires ${until(c.lastAt + CACHE_TTL_MS, at)}`
                       : "cold"}
+                    {keptWarm}
                   </Text>
                   {c.misses > 0 && <Text color="error"> · {c.misses} miss</Text>}
                 </Text>
@@ -997,6 +1036,7 @@ async function draw(
                 {" "}
                 ·{" "}
                 {isCacheWarm && c.lastAt ? `expires ${until(c.lastAt + CACHE_TTL_MS, at)}` : "cold"}
+                {keptWarm}
               </Text>
               {c.misses > 0 && <Text color="error"> · {c.misses} miss</Text>}
               {u.cost !== undefined && dot}

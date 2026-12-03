@@ -46,7 +46,7 @@ export type Agent = {
 
 export type Work = { cwd: string; turns: number };
 
-export type Cache = { hit?: number; lastAt?: number; misses: number };
+export type Cache = { hit?: number; lastAt?: number; misses: number; keptUntil?: number };
 
 declare module "claude-code" {
   interface PluginState {

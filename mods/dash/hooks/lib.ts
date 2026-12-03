@@ -89,6 +89,20 @@ export function until(iso: string | number | undefined, now: number): string {
   return `↓${duration(left)}`;
 }
 
+export function clock(ms: number): string {
+  const d = new Date(ms);
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+
+export function keepwarmDeadline(store: string, sid: string): number | undefined {
+  try {
+    const v = JSON.parse(store)[`deadline:${sid}`];
+    return typeof v === "number" ? v : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const countLines = (v: unknown) => (typeof v === "string" && v !== "" ? v.split("\n").length : 0);
 
 export function editDelta(e: Record<string, unknown>): { added: number; removed: number } {
