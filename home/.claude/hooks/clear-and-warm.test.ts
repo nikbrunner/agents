@@ -11,9 +11,9 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "vite-plus/test";
-import { answer } from "./big-rocks.ts";
+import { answer } from "./clear-and-warm.ts";
 
-const root = mkdtempSync(join(tmpdir(), "big-rocks-glue-"));
+const root = mkdtempSync(join(tmpdir(), "clear-and-warm-glue-"));
 const transcript = join(root, "t.jsonl");
 writeFileSync(
   transcript,
@@ -32,8 +32,9 @@ const payload = {
 };
 
 const REASON =
-  "Big rocks first (nbr-voice): Lead with the cause. Rewrite the reply top-down from its big rocks," +
-  " leave out what the prompt did not ask for, and send it again.";
+  "Clear and warm (nbr-voice): Lead with the cause. Rewrite the reply with its main point first" +
+  " and what the reader needs, no more and no less. Keep its greeting, its warmth and any risk" +
+  " the reader needs, and send it again.";
 
 test("a verdict against the reply sends it back with the judge's reason", async () => {
   let asked = "";
@@ -56,7 +57,7 @@ test("a pass, an empty reply, a missing transcript, a continued turn and a faili
   );
 });
 
-test("the judge reads every text of the turn, the text before a tool call included", async () => {
+test("the judge reads the final reply, not the texts before a tool call", async () => {
   const turn = join(root, "turn.jsonl");
   writeFileSync(
     turn,
@@ -78,15 +79,15 @@ test("the judge reads every text of the turn, the text before a tool call includ
       .join("\n"),
   );
   let asked = "";
-  const run = (last: string) =>
-    answer({ transcript_path: turn, last_assistant_message: last }, async (question) => {
+  await answer(
+    { transcript_path: turn, last_assistant_message: " The review runs.\n" },
+    async (question) => {
       asked = question;
       return '{"ok": true}';
-    });
-  await run("The review runs.");
-  assert.match(asked, /<reply>\nNo, they were not\.\n\nThe review runs\.\n<\/reply>/);
-  await run("A text the transcript lacks.");
-  assert.match(asked, /The review runs\.\n\nA text the transcript lacks\.\n<\/reply>/);
+    },
+  );
+  assert.match(asked, /<reply>\nThe review runs\.\n<\/reply>/);
+  assert.doesNotMatch(asked, /No, they were not/);
 });
 
 test("two judges run, the reply goes back only when both fail it, and each run is logged with the model", async () => {
@@ -167,7 +168,7 @@ test("the cli runs claude in the temp dir and exits 2 with the reason on stderr"
   );
   chmodSync(join(bin, "claude"), 0o755);
   const run = (input: string) =>
-    spawnSync(process.execPath, [new URL("./big-rocks.ts", import.meta.url).pathname], {
+    spawnSync(process.execPath, [new URL("./clear-and-warm.ts", import.meta.url).pathname], {
       input,
       encoding: "utf8",
       cwd: root,

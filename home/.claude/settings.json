@@ -242,7 +242,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/repos/nikbrunner/agents/hooks/run ~/repos/nikbrunner/agents/home/.claude/hooks/big-rocks.ts",
+            "command": "~/repos/nikbrunner/agents/hooks/run ~/repos/nikbrunner/agents/home/.claude/hooks/clear-and-warm.ts",
             "timeout": 25
           }
         ]

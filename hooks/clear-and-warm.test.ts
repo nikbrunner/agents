@@ -5,11 +5,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { test } from "vite-plus/test";
-import { judge, question, rule, verdict, writeLog } from "./big-rocks.ts";
+import { judge, question, rule, verdict, writeLog } from "./clear-and-warm.ts";
 
 test("the log gets one JSON line per judged reply, with time and repo", () => {
   const path = pathToFileURL(
-    join(mkdtempSync(join(tmpdir(), "big-rocks-log-")), "logs", "b.jsonl"),
+    join(mkdtempSync(join(tmpdir(), "clear-and-warm-log-")), "logs", "b.jsonl"),
   );
   writeLog({ verdicts: ["pass", "pass"], sent_back: false, model: "m" }, path);
   writeLog({ verdicts: ["fail", "fail"], sent_back: true, reason: "r", model: null }, path);
@@ -25,22 +25,28 @@ test("the log gets one JSON line per judged reply, with time and repo", () => {
 
 const answer = (text: string) => async () => text;
 
-test("the rule is the Big rocks first section of the conversation guide, examples included", () => {
+test("the rule is the Clear and warm section of the conversation guide, examples included", () => {
   const text = rule();
-  assert.match(text, /^## Big rocks first/);
-  assert.match(text, /### A wall of text and its big-rocks version/);
-  assert.doesNotMatch(text, /\n## (?!Big rocks first)/);
+  assert.match(text, /^## Clear and warm/);
+  assert.match(text, /Quantity/);
+  assert.match(text, /Warm/);
+  assert.match(text, /### A wall of text and its clear version/);
+  assert.doesNotMatch(text, /\n## (?!Clear and warm)/);
   assert.equal(
-    rule("# x\n\n## Big rocks first\n\nOne.\n\n## Next\n\nTwo."),
-    "## Big rocks first\n\nOne.",
+    rule("# x\n\n## Clear and warm\n\nOne.\n\n## Next\n\nTwo."),
+    "## Clear and warm\n\nOne.",
   );
+});
+
+test("a guide without the Clear and warm section is an error, not an empty rule", () => {
+  assert.throws(() => rule("# x\n\n## Something else\n\nOne."), /no Clear and warm section/);
 });
 
 test("the question carries the rule, the prompt and the reply", () => {
   const q = question(
     "Explain the cache.",
     "The cache holds pages.",
-    "## Big rocks first\n\nOpen with it.",
+    "## Clear and warm\n\nOpen with it.",
   );
   assert.match(q, /Open with it\./);
   assert.match(q, /<prompt>\nExplain the cache\.\n<\/prompt>/);
@@ -90,7 +96,7 @@ test("a failed verdict becomes an advisory finding on the opening", async () => 
   );
   assert.deepEqual(finding, {
     severity: "advisory",
-    rule: "big rocks first",
+    rule: "clear and warm",
     line: 1,
     match: "Some context first.",
     use: "Lead with the fix.",
@@ -104,17 +110,21 @@ test("a passing reply and an empty reply give nothing", async () => {
 
 test("the cli runs the judge command, reports on stderr and fails open", () => {
   const cli = (args: string[], reply = "Context first.") =>
-    spawnSync(process.execPath, [new URL("./big-rocks.ts", import.meta.url).pathname, ...args], {
-      input: JSON.stringify({ prompt: "Fix it.", reply }),
-      encoding: "utf8",
-    });
+    spawnSync(
+      process.execPath,
+      [new URL("./clear-and-warm.ts", import.meta.url).pathname, ...args],
+      {
+        input: JSON.stringify({ prompt: "Fix it.", reply }),
+        encoding: "utf8",
+      },
+    );
   const found = cli([
     "--judge",
     `cat > /dev/null; echo '{"ok": false, "reason": "Lead with the fix."}'`,
   ]);
   assert.deepEqual(
     [found.status, found.stdout, found.stderr],
-    [0, "", '-:1: advisory: big rocks first: "Context first." → Lead with the fix.\n'],
+    [0, "", '-:1: advisory: clear and warm: "Context first." → Lead with the fix.\n'],
   );
   for (const args of [["--judge", "exit 1"], ["--judge", "echo nonsense"], []]) {
     const result = cli(args);
@@ -125,7 +135,7 @@ test("the cli runs the judge command, reports on stderr and fails open", () => {
 test("a judge that ignores a long question still fails open", () => {
   const result = spawnSync(
     process.execPath,
-    [new URL("./big-rocks.ts", import.meta.url).pathname, "--judge", "exit 1"],
+    [new URL("./clear-and-warm.ts", import.meta.url).pathname, "--judge", "exit 1"],
     { input: JSON.stringify({ prompt: "p", reply: "a".repeat(300_000) }), encoding: "utf8" },
   );
   assert.deepEqual([result.status, result.stdout], [0, ""]);
