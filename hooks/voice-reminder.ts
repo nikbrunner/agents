@@ -8,13 +8,13 @@ import { run } from "./lib/cli.ts";
 
 export const REMINDER = [
   "nbr-voice, before you send:",
-  "- Big rocks first: the answer in the first line or two, then stop and let Nik ask.",
-  "- Cut test: after the first paragraph Nik has the answer; each later paragraph matters less, and one he would not miss comes out.",
-  "- Leave out what he did not ask for: options, caveats, the steps of the work.",
-  "- Say each thing once.",
-  "- Each topic opens with what it is about; each name he may not know gets a few words on what it is.",
-  "- A reply shape a skill prescribes is delivered in full, big rock first.",
-  "- Plain words. Every draft in Nik's name goes through the nbr-voice rewrite pass.",
+  "- Clear and warm: the main point in the first line or two, friendly, then let Nik ask.",
+  "- Quantity: what he needs, no more and no less. A risk he might not see goes in; options, caveats and the steps of the work wait until he asks.",
+  "- Quality: say what you checked, and call a guess a guess.",
+  "- Manner: plain words, each thing said once, each topic opened with what it is about, each name he may not know with a few words on what it is.",
+  "- A greeting, a reaction or dry humor is never padding.",
+  "- A reply shape a skill prescribes is delivered in full, main point first.",
+  "- Every draft in Nik's name goes through the nbr-voice rewrite pass.",
 ].join("\n");
 
 if (import.meta.main) {

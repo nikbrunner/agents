@@ -15,8 +15,8 @@ draft, in my own projects and at work.
 
 Read the guide for what you write before you write it:
 
-- A reply to me: [`references/conversation.md`](references/conversation.md), with big rocks first
-  and how we talk. In Claude Code a session-start hook has already put it in your context.
+- A reply to me: [`references/conversation.md`](references/conversation.md), with clear and warm
+  replies and how we talk. In Claude Code a session-start hook has already put it in your context.
 - A draft in my name (PR description, ticket, commit, doc, note, Slack message):
   [`references/drafts.md`](references/drafts.md), with its rewrite pass.
 - Steps, runbooks, how-to-test lists and instructions for agents:

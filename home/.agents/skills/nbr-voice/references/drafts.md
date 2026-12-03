@@ -1,7 +1,7 @@
 # Drafts in my name
 
 A PR description, ticket, commit, doc, note or Slack message in my name goes through the rewrite
-pass before it goes out. Its opening states the big rock, as in
+pass before it goes out. Its opening states the main point, as in
 [`conversation.md`](conversation.md).
 
 ## Rewrite pass
