@@ -240,7 +240,7 @@ How I plan, commit, open PRs, set up repos and run coding agents.
 
 | Skill                    | What it does                                                                        |
 | ------------------------ | ----------------------------------------------------------------------------------- |
-| `nbr-plan`               | Grill an idea to shared understanding, then write a plan for a PO and a developer   |
+| `nbr-plan`               | Grill an idea, then write a plan I can read without the code, one slice per commit  |
 | `nbr-afk-implementation` | Finish approved implementation work autonomously while you are away                 |
 | `nbr-git-commit`         | Commit with selective staging, a review pass and an approval gate                   |
 | `nbr-git-commit-buckets` | Sort a dirty working tree into atomic commits                                       |
