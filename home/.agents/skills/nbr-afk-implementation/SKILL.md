@@ -61,6 +61,9 @@ Ask one focused question at a time until foreseeable owner decisions are settled
 decision blocks readiness when every path is guesswork. Do not invent a default. Audit prerequisites
 such as browser access before the owner leaves, not when a task later encounters them.
 
+When `command -v plannotator` succeeds, ask once whether the owner wants to see the finished work in
+Plannotator when back. The answer goes into the launch record's `Return review` field.
+
 Declare AFK-ready only when the remaining work can reasonably finish unattended. Record a reversible
 engineering decision as:
 
@@ -97,6 +100,8 @@ Git authority:
 
 External effects:
 `<none beyond local work> or <each owner-approved effect, e.g. a preview deploy, with its limits>`
+
+Return review: `<yes — Plannotator opens over the diff when the run ends> or <no>`
 
 Authority:
 `The parent alone owns decisions, orchestration, routing, review synthesis, and final decisions; children never orchestrate children. One mutation-capable writer at a time may perform only its bounded task, preserves pre-existing work, and never stages, unstages, commits, pushes, resets, stashes, merges, switches branches, creates a worktree, publishes, deploys, releases, opens a PR, or causes an unauthorized external side effect. Reviewers and validators are read-only.`
@@ -181,6 +186,12 @@ After successful verification, write the final review handoff as a separate file
 succeeds, write that handoff as incomplete and unverified instead. It is addressed to a fresh review
 session, not the execution session. The closing response gives its path and tells the owner to start
 a new review session from it.
+
+On `Return review: yes`, the very last action, after the handoff and the closing response, starts
+`plannotator review` in the background over the whole implementation diff. The review waits open in
+the browser. Without a git grant every AFK change is unstaged: run it with
+`--diff-type uncommitted`. With a granted branch, run it with `--diff-type since-base`, adding
+`--base <ref>` when the branch's base is not the default branch.
 
 ## Pressure counters
 

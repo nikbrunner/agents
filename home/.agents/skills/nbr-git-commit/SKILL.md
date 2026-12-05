@@ -155,15 +155,19 @@ Print and stop:
 3. The findings, numbered (`F1`, `F2`).
 4. The commit message exactly as it will be written.
 5. The check result.
-6. The question in prose as the last line of the reply: "Commit with this message?" End the turn
-   there. No tool call follows the gate, since text before a tool call shows the user only a
-   summary. Several commits get one question each, one after the other.
+6. The question in prose as the last line of the reply: "Commit with this message?" When
+   `command -v plannotator` succeeds, it reads "Commit with this message, or 'review' first?" End
+   the turn there. No tool call follows the gate, since text before a tool call shows the user only
+   a summary. Several commits get one question each, one after the other.
 
 Commit when the user says "commit" (or "commit and push"), or answers the question with a plain
-approval ("yes", "passt", "weiter"). An approval that may refer to something else, such as a reply
-to a later message or a side topic, is not a go-ahead: ask again. Accepted findings are applied
-before the commit; unanswered findings count as declined. A prior approval does not carry over to a
-changed plan. A caller with its own gate (`nbr-git-commit-buckets`) replaces this step.
+approval ("yes", "passt", "weiter"). "Review" runs `plannotator review --diff-type staged`. The
+annotations it returns are applied. Only the fix hunks are staged, by fresh `hunks.py list` IDs as
+Commit step 1 does, so held-back hunks stay out. The review findings and checks run again, then the
+gate prints. An approval that may refer to something else, such as a reply to a later message or a
+side topic, is not a go-ahead: ask again. Accepted findings are applied before the commit;
+unanswered findings count as declined. A prior approval does not carry over to a changed plan. A
+caller with its own gate (`nbr-git-commit-buckets`) replaces this step.
 
 "Commit and push" approves the message in advance: skip the stop, commit, push, and report the
 message afterwards. A failing check or a side-effect finding still stops here. A bare "commit" gets

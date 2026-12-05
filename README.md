@@ -265,12 +265,12 @@ How I plan, commit, open PRs, set up repos and run coding agents.
 
 Install these first:
 
-| Dependency                                                          | Install                                                              | Used by                                                    |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `nbr-voice`                                                         | `npx skills add nikbrunner/agents --skill nbr-voice`                 | `nbr-plan`, `nbr-create-pr`                                |
-| [`documentation-writer`](https://github.com/github/awesome-copilot) | `npx skills add github/awesome-copilot --skill documentation-writer` | `nbr-git-commit`, and through it `-buckets` and `-rebuild` |
-| [Plannotator](https://github.com/backnotprop/plannotator)           | see its README, it ships `plannotator-annotate`                      | `nbr-plan`                                                 |
-| `gh` or [`bkt`](https://github.com/avivsinai/bitbucket-cli)         | your package manager                                                 | `nbr-create-pr`                                            |
+| Dependency                                                          | Install                                                              | Used by                                                                                                     |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `nbr-voice`                                                         | `npx skills add nikbrunner/agents --skill nbr-voice`                 | `nbr-plan`, `nbr-create-pr`                                                                                 |
+| [`documentation-writer`](https://github.com/github/awesome-copilot) | `npx skills add github/awesome-copilot --skill documentation-writer` | `nbr-git-commit`, and through it `-buckets` and `-rebuild`                                                  |
+| [Plannotator](https://github.com/backnotprop/plannotator)           | see its README, it ships `plannotator-annotate`                      | `nbr-plan`; optional review in `nbr-git-commit`, `nbr-create-pr`, `nbr-review-pr`, `nbr-afk-implementation` |
+| `gh` or [`bkt`](https://github.com/avivsinai/bitbucket-cli)         | your package manager                                                 | `nbr-create-pr`                                                                                             |
 
 `nbr-record-clip` needs ImageMagick, plus VHS, ffmpeg, Playwright or [Cap](https://cap.so) depending
 on what it records. `nbr-dispatch` needs [Rex](https://www.superlogical.com/rex) and

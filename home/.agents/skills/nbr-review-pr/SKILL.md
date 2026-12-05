@@ -154,4 +154,8 @@ on the report.
   overall take, the changes as "I'd …" bullets in plain words, without line numbers or diagnosis. It
   goes through the `nbr-voice` rewrite pass, then inline as a fenced `markdown` draft.
 
+- **Plannotator**: only with a GitHub or GitLab PR URL and `command -v plannotator` succeeding, run
+  `plannotator review "<URL>"`. It opens the PR in the browser review UI, so Nik can annotate it
+  next to the report. The annotations it returns join the report as his findings.
+
 An offer is always a question, never a step taken.

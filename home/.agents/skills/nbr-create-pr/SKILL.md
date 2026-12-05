@@ -35,8 +35,13 @@ merge. Everything in it is a short bullet a reviewer scans top to bottom.
    section is filled or deliberately omitted.
 4. **Show and wait.** Put the title and the body into the reply as one fenced `markdown` block,
    copy-ready, and stop. Apply the user's edits in the next reply the same way until they approve
-   the text. Write the body to a gitignored scratch file (the project's `tmp/` or the session
-   scratchpad) only to hand it to the platform CLI when publishing.
+   the text. When `command -v plannotator` succeeds, the reply also offers "review" beside approval.
+   It runs `plannotator review --diff-type merge-base` as a last look, which shows the committed
+   changes a PR ships. `--base <ref>` is added when the PR's target is not the default branch. Code
+   edits from the annotations go through `nbr-git-commit`, plus a push when the branch is published
+   (ask first). Then Gather runs again and the text is shown again. Write the body to a gitignored
+   scratch file (the project's `tmp/` or the session scratchpad) only to hand it to the platform CLI
+   when publishing.
 5. **Publish** only after explicit approval: push the branch if commits are local (ask first), set
    the title and body with the platform CLI, and give the PR link.
 

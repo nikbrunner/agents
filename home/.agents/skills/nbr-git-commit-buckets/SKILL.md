@@ -111,6 +111,12 @@ Each bucket shows its commit message exactly as it will be written (subject line
 indented below it when there is one) and every path with either "whole file" or its hunk IDs plus a
 short hint. Findings sit under the bucket they belong to. Leave out sections that are empty.
 
+When `command -v plannotator` succeeds, the Reply line also offers `· "review"`. "Review" runs
+`plannotator review --diff-type uncommitted` over the whole worktree diff and applies the
+annotations it returns. Edits from annotations are new hunks that belong to no bucket: assign each
+to a bucket or to Held back. The hunk IDs change, so run `hunks.py list` again, re-review the
+changed files, and print the report again.
+
 Unanswered findings count as declined; "go fix" accepts every finding along with every bucket. A
 prior approval does not carry to a re-planned report: after "merge", "move" or "reword", print the
 changed buckets again and wait.
