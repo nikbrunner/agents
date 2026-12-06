@@ -49,13 +49,37 @@ export function rule(guide = readFileSync(GUIDE, "utf8")): string {
   return guide.slice(start, end < 0 ? undefined : end).trim();
 }
 
-export function question(prompt: string, reply: string, text = rule()): string {
+// An earlier prompt of the conversation and the reply to it.
+export type Exchange = { prompt: string; reply: string };
+
+export function question(
+  prompt: string,
+  reply: string,
+  text = rule(),
+  earlier: Exchange[] = [],
+): string {
   return [
     "Below are a writing rule, a prompt and the reply to it. Read the whole reply, top to bottom,",
     "and judge one thing: whether it keeps to the rule.",
     "",
     text,
     "",
+    ...(earlier.length
+      ? [
+          "The earlier conversation is context only. Judge only the final <reply> below.",
+          "<earlier_conversation>",
+          ...earlier.flatMap((e) => [
+            "<earlier_prompt>",
+            e.prompt,
+            "</earlier_prompt>",
+            "<earlier_reply>",
+            e.reply,
+            "</earlier_reply>",
+          ]),
+          "</earlier_conversation>",
+          "",
+        ]
+      : []),
     "<prompt>",
     prompt,
     "</prompt>",
@@ -77,6 +101,12 @@ export function question(prompt: string, reply: string, text = rule()): string {
     "- it assumes context the reader does not have: a topic with no line on what it is about, or a",
     "  name (a file, a rule, a term, an earlier decision) the reply leans on without a few words that",
     "  say what it is. Names the prompt itself uses are known to the reader.",
+    ...(earlier.length
+      ? [
+          "  Names and topics from the earlier conversation are known to the reader too, so a callback",
+          "  to them is not missing context.",
+        ]
+      : []),
     'A greeting, a short reaction ("You\'re right."), a friendly line, dry humor and a risk the',
     "reader may not see are never padding, and a reason never asks to cut them. The wording of the",
     'first sentence on its own, length when the prompt says "explain", "why" or "teach me", a shape',
@@ -148,9 +178,10 @@ export async function judge(
   reply: string,
   ask: (question: string) => Promise<string>,
   record: (judged: Judged) => void = () => {},
+  earlier: Exchange[] = [],
 ): Promise<Finding | null> {
   if (!reply.trim()) return null;
-  const q = question(prompt, reply);
+  const q = question(prompt, reply, undefined, earlier);
   const results = await Promise.all(
     [0, 1].map(() =>
       ask(q).then(

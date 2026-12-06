@@ -1,8 +1,8 @@
 // Stop, sync: a judge model checks that the reply is clear and warm, by the Clear and warm section
 // of nbr-voice's conversation guide, and a verdict against it sends the reply back once (exit 2,
-// the reason on stderr). Only a turn Nik started is judged, with his prompt and the final reply, the
-// last assistant message. A pass, an empty reply, a continued turn and a failing or slow judge exit
-// 0 silently.
+// the reason on stderr). Only a turn Nik started is judged, with his prompt, the final reply (the
+// last assistant message) and, as context, the last three exchanges before it. A pass, an empty
+// reply, a continued turn and a failing or slow judge exit 0 silently.
 import {
   askClaude,
   judge,
@@ -11,7 +11,7 @@ import {
   writeLog,
 } from "../../../hooks/clear-and-warm.ts";
 import { stdin } from "../../../hooks/lib/cli.ts";
-import { fromNik, lastModel, turnStart } from "./transcript.ts";
+import { fromNik, lastModel, recentExchanges, turnStart } from "./transcript.ts";
 
 type Payload = {
   transcript_path?: string;
@@ -32,7 +32,8 @@ export async function answer(
   if (prompt === null || !fromNik(prompt)) return null;
   const path = payload.transcript_path;
   const record = (judged: Judged) => log({ ...judged, model: lastModel(path) });
-  const finding = await judge(prompt, reply, ask, record).catch(() => null);
+  const earlier = recentExchanges(path);
+  const finding = await judge(prompt, reply, ask, record, earlier).catch(() => null);
   return finding ? sendBack(finding.use) : null;
 }
 

@@ -1,4 +1,5 @@
-// Nik's last prompt in a Claude Code transcript, and the Bash commands of the turn that answered it.
+// Nik's last prompt in a Claude Code transcript, the Bash commands of the turn that answered it, and
+// the exchanges before it.
 import { readFileSync } from "node:fs";
 
 // Openings of user entries that are no prompt from Nik: what Claude Code injects, and the input and
@@ -43,9 +44,17 @@ const userText = (entry: Entry): string | null => {
   return text === undefined ? null : text.trim();
 };
 
+// The text of an entry that starts a turn, Nik's or not, else null. Claude Code stores both an
+// agent's hand-back and a loaded skill's body as meta entries; only the hand-back opens like an
+// injected message.
+const turnText = (entry: Entry): string | null => {
+  const text = userText(entry);
+  if (text === null || WITHIN_TURN.some((opening) => text.startsWith(opening))) return null;
+  if (entry.isMeta && fromNik(text)) return null;
+  return text;
+};
+
 // The user entry that started the latest turn, Nik's or not. Null when the transcript holds none.
-// Claude Code stores both an agent's hand-back and a loaded skill's body as meta entries; only the
-// hand-back opens like an injected message.
 export function turnStart(path: string): string | null {
   for (const line of readFileSync(path, "utf8").split("\n").reverse()) {
     let entry: Entry;
@@ -54,12 +63,47 @@ export function turnStart(path: string): string | null {
     } catch {
       continue;
     }
-    const text = userText(entry);
-    if (text === null || WITHIN_TURN.some((opening) => text.startsWith(opening))) continue;
-    if (entry.isMeta && fromNik(text)) continue;
-    return text;
+    const text = turnText(entry);
+    if (text !== null) return text;
   }
   return null;
+}
+
+export type Exchange = { prompt: string; reply: string };
+
+const cut = (text: string, max: number): string =>
+  text.length > max ? text.slice(0, max).trimEnd() + "…" : text;
+
+// The last n exchanges before the latest turn, oldest first: a prompt from Nik and the last text
+// block the assistant wrote before his next prompt, so a rewrite after Stop hook feedback is the
+// reply. Prompts are cut at 500 characters and replies at 1000. An exchange without a reply is
+// left out.
+export function recentExchanges(path: string, n = 3): Exchange[] {
+  const entries: Entry[] = [];
+  for (const line of readFileSync(path, "utf8").split("\n")) {
+    try {
+      const entry = JSON.parse(line);
+      if (entry && typeof entry === "object") entries.push(entry);
+    } catch {
+      continue;
+    }
+  }
+  const current = entries.findLastIndex((entry) => turnText(entry) !== null);
+  const exchanges: Exchange[] = [];
+  let open: Exchange | null = null;
+  for (const entry of entries.slice(0, Math.max(current, 0))) {
+    const text = turnText(entry);
+    if (text && fromNik(text)) {
+      open = { prompt: cut(text, 500), reply: "" };
+      exchanges.push(open);
+    } else if (open && entry.type === "assistant" && Array.isArray(entry.message?.content)) {
+      for (const block of entry.message.content) {
+        if (block?.type === "text" && block.text?.trim()) open.reply = cut(block.text.trim(), 1000);
+      }
+    }
+  }
+  const answered = exchanges.filter((exchange) => exchange.reply);
+  return answered.slice(Math.max(answered.length - n, 0));
 }
 
 // The model of the latest assistant entry, or null when the transcript holds none.

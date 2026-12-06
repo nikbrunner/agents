@@ -136,6 +136,28 @@ test("two judges run, the reply goes back only when both fail it, and each run i
   ]);
 });
 
+test("the judge gets the earlier exchanges of the conversation as context", async () => {
+  const history = join(root, "history.jsonl");
+  writeFileSync(
+    history,
+    [
+      { type: "user", message: { content: "What is Helm?" } },
+      { type: "assistant", message: { content: [{ type: "text", text: "Helm manages repos." }] } },
+      { type: "user", message: { content: "Now the other thing." } },
+    ]
+      .map((e) => JSON.stringify(e))
+      .join("\n"),
+  );
+  let asked = "";
+  await answer(
+    { transcript_path: history, last_assistant_message: "Back to Helm." },
+    async (question) => ((asked = question), '{"ok": true}'),
+  );
+  assert.match(asked, /<earlier_prompt>\nWhat is Helm\?\n<\/earlier_prompt>/);
+  assert.match(asked, /<earlier_reply>\nHelm manages repos\.\n<\/earlier_reply>/);
+  assert.match(asked, /<prompt>\nNow the other thing\.\n<\/prompt>/);
+});
+
 test("a turn an agent's hand-back started is not judged", async () => {
   const handBack = join(root, "hand-back.jsonl");
   writeFileSync(

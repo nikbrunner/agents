@@ -63,6 +63,40 @@ test("the question asks for the main point, where it sits and the verdict after 
   assert.ok(q.indexOf("rule") < q.indexOf("<prompt>"));
 });
 
+test("earlier exchanges come as context before the prompt, with the callback line", () => {
+  const earlier = [
+    { prompt: "What is Helm?", reply: "Helm manages repos." },
+    { prompt: "And Rex?", reply: "Rex is a multiplexer." },
+  ];
+  const q = question("Back to the first one.", "Done.", "rule", earlier);
+  assert.match(q, /context only\. Judge only the final <reply>/);
+  assert.match(
+    q,
+    /<earlier_conversation>\n<earlier_prompt>\nWhat is Helm\?\n<\/earlier_prompt>\n<earlier_reply>\nHelm manages repos\.\n<\/earlier_reply>\n<earlier_prompt>\nAnd Rex\?/,
+  );
+  assert.match(q, /Names and topics from the earlier conversation are known to the reader too/);
+  assert.ok(q.indexOf("</earlier_conversation>") < q.indexOf("<prompt>\nBack to the first one."));
+  assert.match(q, /<reply>\nDone\.\n<\/reply>/);
+});
+
+test("without earlier exchanges the question has no earlier conversation", () => {
+  const q = question("p", "r", "rule");
+  assert.equal(question("p", "r", "rule", []), q);
+  assert.doesNotMatch(q, /earlier[_ ]conversation|earlier_prompt|context only/);
+});
+
+test("judge passes the earlier exchanges on to the question", async () => {
+  let asked = "";
+  await judge(
+    "p",
+    "r",
+    async (q) => ((asked = q), '{"ok": true}'),
+    () => {},
+    [{ prompt: "Before.", reply: "After." }],
+  );
+  assert.match(asked, /<earlier_prompt>\nBefore\.\n<\/earlier_prompt>/);
+});
+
 test("the verdict reads JSON, fenced or bare", () => {
   assert.deepEqual(verdict('{"ok": true}'), { ok: true });
   assert.deepEqual(verdict('```json\n{"ok": false, "reason": " Lead with the fix. "}\n```'), {
