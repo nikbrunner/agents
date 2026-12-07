@@ -56,8 +56,8 @@ command that would settle it.
    entry has severity, evidence (`path:line` or the command and its output), impact, and a next
    action. Observations outside the checklist go under Suggestions.
 5. Order the next actions into a plan, grouped by topic, cheapest first. A missing tooling piece
-   names `nbr-repo-setup <topic>` as its fix. Present report and plan, and wait: the audit changes
-   nothing.
+   names `nbr-repo-setup <topic>` as its fix, and a decision buried in a topic doc names the
+   migration of `nbr-adr`. Present report and plan, and wait: the audit changes nothing.
 
 The audit is done when every in-scope checklist rule has a class with evidence.
 

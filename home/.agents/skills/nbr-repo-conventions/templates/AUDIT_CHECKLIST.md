@@ -291,8 +291,10 @@ Applies when the repo has a `package.json`.
 
 - [ ] `README.md` says what the project is, how to set it up, and its scripts; `docs/` holds one
       reader goal per page, with an index when there are several. (docs-structure.md#the-shape)
-- [ ] Decisions live in the `docs/<topic>.md` page for their subject or in `docs/adr/`, and domain
-      terms in `GLOSSARY.md` rather than a `CONTEXT.md`. (docs-structure.md#the-shape)
+- [ ] Decisions that pass the ADR bar are ADRs in `docs/adr/`, and the topic page holds each as a
+      one-line rule with a link. A topic doc that buries such a decision takes `nbr-adr`'s migration
+      as its fix. (docs-structure.md#the-shape)
+- [ ] Domain terms live in `GLOSSARY.md` rather than a `CONTEXT.md`. (docs-structure.md#the-shape)
 - [ ] Docs link to scripts, types, and config instead of copying their values, and state the current
       situation without history. (docs-structure.md#how-docs-are-written)
 - [ ] No doc contradicts the code it describes. (docs-structure.md#staleness)

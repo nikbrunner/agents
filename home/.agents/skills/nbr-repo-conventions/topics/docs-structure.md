@@ -12,12 +12,14 @@ docs serves both.
   docs/
     index.md      # index of the repo's docs, when there are several
     <topic>.md
+    adr/          # decision records, NNNN-slug.md
 ```
 
-Decisions live in the `docs/<topic>.md` page a reader would open for that subject, with their
-reason. A decision whose trade-off outlives any one page (a framework choice, a data model) can get
-an ADR in `docs/adr/`, when the repo keeps them. A domain glossary, when one earns its place, is
-`GLOSSARY.md` (`nbr-glossary` writes it); it covers what a `CONTEXT.md` would.
+A decision that passes [the ADR bar](../../nbr-adr/SKILL.md#the-bar) is an ADR in `docs/adr/`,
+written by `nbr-adr`. The `docs/<topic>.md` page a reader would open for that subject holds its rule
+in one line with a link to the ADR. A decision below the bar lives on that page with its reason. A
+domain glossary, when one earns its place, is `GLOSSARY.md` (`nbr-glossary` writes it); it covers
+what a `CONTEXT.md` would.
 
 ## What goes in
 

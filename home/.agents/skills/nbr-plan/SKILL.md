@@ -7,7 +7,7 @@ description:
   to plan a change, for every plan written in plan mode, and when asked to grill an idea, which
   stops after the grill."
 compatibility:
-  Requires the nbr-repo-conventions and nbr-voice skills, and Plannotator, which ships the
+  Requires the nbr-repo-conventions, nbr-adr and nbr-voice skills, and Plannotator, which ships the
   plannotator-annotate skill. The grill uses a whiteboard MCP or design artifacts where the harness
   offers them.
 ---
@@ -44,12 +44,13 @@ back to the user, and its answer lands in Scope or Out of scope with its reason.
 
 ## 2. Record decisions (optional)
 
-Ask once whether any decision belongs in the repo's documentation, and propose where. Write only on
-a yes.
+Ask once whether any decision belongs in the repo's documentation, and propose where for each one.
+Write only on a yes.
 
-Decisions go into the repo's real documentation, following the `docs-structure` topic of
-`nbr-repo-conventions`. That is the `docs/<topic>.md` page a reader would open for that subject,
-extended or new, with the decision's reason.
+A decision that passes the ADR bar of `nbr-adr` becomes an ADR through that skill. The rest go into
+the repo's real documentation, following the `docs-structure` topic of `nbr-repo-conventions`. That
+is the `docs/<topic>.md` page a reader would open for that subject, extended or new, with the
+decision's reason.
 
 ## 3. Write the plan
 

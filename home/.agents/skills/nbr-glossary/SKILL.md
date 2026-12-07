@@ -80,6 +80,8 @@ Write a `GLOSSARY.md` file with this structure:
 - **Group terms into multiple tables** when natural clusters emerge (e.g. by subdomain, lifecycle,
   or actor). Each group gets its own heading and table. If all terms belong to a single cohesive
   domain, one table is fine; don't force groupings.
+- **Offer an ADR for a term choice with a real trade-off**, such as "Block, not Card, because …",
+  through `nbr-adr`.
 - **Write an example dialogue.** A short conversation (3-5 exchanges) between a dev and a domain
   expert that demonstrates how the terms interact naturally. The dialogue should clarify boundaries
   between related concepts and show terms being used precisely.
