@@ -21,7 +21,9 @@ saved to a local file.
    - Vague or overloaded terms
 3. **Propose a canonical glossary** with opinionated term choices
 4. **Write to `GLOSSARY.md`** in the working directory using the format below
-5. **Output a summary** inline in the conversation
+5. **Offer a drawing** when the terms name parts of an interface or a structure: an Excalidraw scene
+   that puts each term on its part, embedded under its section's heading
+6. **Output a summary** inline in the conversation
 
 ## Output Format
 

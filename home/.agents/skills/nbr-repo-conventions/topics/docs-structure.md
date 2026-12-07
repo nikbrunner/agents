@@ -42,6 +42,9 @@ An architecture page is read for its shape, so diagrams and tables carry it and 
 - A Mermaid diagram for anything that moves or branches: the runtime flow as a `flowchart`, a
   handshake between processes as a `sequenceDiagram`, a classification or state as a decision
   `flowchart`.
+- An Excalidraw drawing where position carries the meaning: an interface with its parts named,
+  levels nested inside each other. The doc embeds its PNG from `docs/assets/` and links the scene as
+  its source. The PNG is exported again in the commit that changes what it shows.
 - A table for lookup facts: commands, state files, keys, config, what each action does.
 - Prose of one or two sentences per section, for the reason behind a design or a constraint no
   diagram shows.

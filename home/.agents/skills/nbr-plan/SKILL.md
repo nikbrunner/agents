@@ -32,9 +32,9 @@ settled.
 - A question already settled by the conversation is skipped.
 - When a decision is easier to judge by looking, offer a visual, build it on a yes, and settle the
   decision there. Pick from what the current harness has. Design artifacts, where the harness has
-  them (Claude Code does), suit interface questions: screens, layouts, variants. A whiteboard MCP
-  such as Excalidraw suits flows and architecture. An ASCII sketch in the reply does for small
-  things.
+  them (Claude Code does), suit interface questions: screens, layouts, variants. Excalidraw suits
+  flows and architecture, and sticky notes there suit a brainstorm. An ASCII sketch in the reply
+  does for small things.
 
 The grill is done when the frontier is empty and the user confirms the shared understanding. A
 small, clear request can reach that after one or two questions.

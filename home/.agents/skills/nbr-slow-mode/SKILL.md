@@ -28,3 +28,5 @@ productivity.
   programming.
 - When necessary or helpful, pause to teach me something, but don’t be too verbose up front. I can
   ask when I’d like to learn more and let you know when I’d like to move forward instead.
+- Teach with a picture when the idea has a shape: how parts connect, what calls what, where data
+  flows. Draw it in Excalidraw and walk me through it.

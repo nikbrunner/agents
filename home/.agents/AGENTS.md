@@ -134,17 +134,26 @@ add, change or remove one, edit `~/repos/nikbrunner/agents/plugins/mcp/.mcp.json
 README, from whatever project the request comes. `claude mcp add` stays unused: it writes to one
 login's `.claude.json` only.
 
-### Design artifacts
+### Visuals
 
-A design artifact is my standard tool for design and visual planning: a UI or layout draft for one
-of my tools, variants to compare, a moodboard, a site design, a page of data. When something is
-easier to judge by looking than by reading, build a design artifact without waiting to be asked; an
-ASCII sketch does for the small stuff.
+When something is easier to judge by looking than by reading, show it without waiting to be asked.
+Pick the tool by how finished the picture must be:
 
-Find its place first. Some projects document a long-lived artboard in their `AGENTS.md` or docs, and
-that one takes the work. Otherwise list my artifacts and continue the design artifact the project
-already has, so a second round lands on the same URL. A new one starts as a Design canvas (Artifact
-tool, `quickstart` with intent `design`).
+- **Excalidraw**, through the `excalidraw` MCP, for anything quick: a brainstorm, a sketch of an
+  idea, a map that names the parts of a structure, a teaching diagram. Each project keeps its scenes
+  in a collection named after the repo, created on first use, and a scene is named
+  `<repo> · <topic>`. A doc that shows a scene embeds a PNG from `take_screenshot` and links the
+  scene as its source.
+- **A design artifact** for high-fidelity interface design: a UI or layout draft for one of my
+  tools, variants to compare, a moodboard, a site design, a page of data.
+- **Mermaid** for a flow or sequence inside a repo doc, since it changes in the same diff as the
+  code.
+- **An ASCII sketch** in the reply for the small stuff.
+
+A design artifact finds its place first. Some projects document a long-lived artboard in their
+`AGENTS.md` or docs, and that one takes the work. Otherwise list my artifacts and continue the
+design artifact the project already has, so a second round lands on the same URL. A new one starts
+as a Design canvas (Artifact tool, `quickstart` with intent `design`).
 
 ### Markdown to read
 
