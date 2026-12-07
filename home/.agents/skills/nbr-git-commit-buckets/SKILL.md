@@ -46,9 +46,9 @@ report's last line.
 
 ## 3. Review
 
-Run nbr-git-commit's Review section once over the whole working tree, with
-`nbr-audit-docs --worktree`. Every hunk and every untracked file is read in context, and every
-finding gets a proposed home: folded into bucket N, or a commit of its own.
+Run nbr-git-commit's Review section once over the whole working tree, its docs check included. Every
+hunk and every untracked file is read in context, and every finding gets a proposed home: folded
+into bucket N, or a commit of its own.
 
 The checks run once here, against the full tree: that proves the final state, and each commit's
 hooks still run on its own content.

@@ -57,4 +57,4 @@ An architecture page is read for its shape, so diagrams and tables carry it and 
 ## Staleness
 
 When a change makes a doc inaccurate, the doc is updated in the same commit. `nbr-git-commit` runs
-`nbr-audit-docs` over the staged diff to catch it.
+its docs check over the staged diff to catch it.

@@ -9,8 +9,8 @@ bring over:
 
 - Commit and changelog: a light pre-commit next to a separate CI-parity pass, the changelog checked
   at commit time, breaking changes that still compile, the category read from the diff.
-- `nbr-audit-docs`: a change-to-candidate-docs table, "a doc that repeats a code fact points to the
-  code", and a fallback to the last five commits.
+- The docs check of `nbr-git-commit`: a change-to-candidate-docs table, "a doc that repeats a code
+  fact points to the code", and a fallback to the last five commits.
 - Release: approval right before tagging.
 - Worktree start and teardown: base branch from `origin/HEAD`, install in a new worktree,
   rebase-verify-fast-forward merges with no merge commits or force pushes.

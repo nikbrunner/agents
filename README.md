@@ -139,7 +139,6 @@ flowchart LR
     commit["nbr-git-commit<br/>one commit"]
     buckets["nbr-git-commit-buckets<br/>a dirty tree"]
     rebuild["nbr-git-commit-rebuild<br/>a run of commits"]
-    audit["nbr-audit-docs<br/>stale docs"]
     conventions["nbr-repo-conventions<br/>topics"]
     rsetup["nbr-repo-setup"]
     raudit["nbr-repo-audit"]
@@ -159,7 +158,7 @@ flowchart LR
   work -. extends .-> review
   work -. adds a circle .-> bob
   review -- reads --> conventions
-  rebuild --> buckets --> commit --> audit
+  rebuild --> buckets --> commit
   rsetup -- reads --> conventions
   raudit -- runs against --> conventions
   nlog --> activity
@@ -225,7 +224,7 @@ note from it, and `nbr-changelog-things` logs it as Things items.
 
 #### Commits
 
-`nbr-git-commit` makes one commit: review, gate, commit, with `nbr-audit-docs` as the docs check.
+`nbr-git-commit` makes one commit: review, gate, commit, with a docs check for stale docs.
 `nbr-git-commit-buckets` sorts a dirty tree into several commits through it, and
 `nbr-git-commit-rebuild` turns a run of commits back into a dirty tree for buckets.
 
@@ -246,7 +245,6 @@ How I plan, commit, open PRs, set up repos and run coding agents.
 | `nbr-git-commit-buckets` | Sort a dirty working tree into atomic commits                                       |
 | `nbr-git-commit-rebuild` | Rewrite a run of commits into clean atomic ones                                     |
 | `nbr-create-pr`          | Draft and publish a pull request                                                    |
-| `nbr-audit-docs`         | Find documentation a diff made stale                                                |
 | `nbr-how-to-test`        | Write a black-box acceptance testing checklist                                      |
 | `nbr-repo-conventions`   | Conventions for personal projects, by topic                                         |
 | `nbr-repo-setup`         | Set up repo tooling from those conventions                                          |

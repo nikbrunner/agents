@@ -5,7 +5,7 @@ description:
   review for stale docs, side effects and boy-scout fixes, the repo's checks, and an approval gate.
   Use for any commit. nbr-git-commit-buckets and nbr-git-commit-rebuild run its review and commit
   steps for several commits at once."
-compatibility: Requires the nbr-audit-docs and documentation-writer skills.
+compatibility: Requires the documentation-writer skill.
 argument-hint: "[optional message hint or scope hint]"
 user-invocable: true
 metadata:
@@ -127,8 +127,7 @@ around each change: callers of a changed function, consumers of a changed config
 describing the changed behaviour, references to a renamed or deleted file. Three kinds of finding
 come out:
 
-- **Docs** ⚑: load `nbr-audit-docs` (a skill, not a Bash command) with `--staged`, or `--worktree`
-  for the whole tree. Every doc on the resolved docs list is among its candidates. Each STALE,
+- **Docs** ⚑: run the [docs check](references/docs-check.md) over the diff under review. Each STALE,
   DRIFT, GAP or SCHEMA result is a finding; fixes follow `documentation-writer`.
 - **Side effects** ⚠: a change that breaks or silently changes something elsewhere. A deleted module
   still imported, a renamed key still read under its old name.
