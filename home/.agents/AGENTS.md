@@ -127,6 +127,13 @@ previous version?
 If one of them fails, report it, then use the matching native tool. A search with no matches is a
 result, not a failure.
 
+### MCP servers
+
+My MCP servers come from the `mcp` plugin in my agents repo, so every login gets the same set. To
+add, change or remove one, edit `~/repos/nikbrunner/agents/plugins/mcp/.mcp.json` and follow its
+README, from whatever project the request comes. `claude mcp add` stays unused: it writes to one
+login's `.claude.json` only.
+
 ### Design artifacts
 
 A design artifact is my standard tool for design and visual planning: a UI or layout draft for one
