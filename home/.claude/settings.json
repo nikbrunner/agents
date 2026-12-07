@@ -329,7 +329,8 @@
     "cache-tax@claude-code-mods": true,
     "clangd-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "mcp@nbr": true
+    "mcp@nbr": true,
+    "plannotator-run@plannotator": true
   },
   "extraKnownMarketplaces": {
     "nbr": {
