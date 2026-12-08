@@ -1,16 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
-      "installedAt": "2026-11-12T17:58:20.166Z",
-      "updatedAt": "2026-11-12T17:58:20.166Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -27,5 +15,27 @@
     "opencode",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "logo-design": {
+      "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+      "installedAt": "2026-12-08T18:00:42.546Z",
+      "skillFolderHash": "2dd533534bfc91c47fac216b463df75ee8788d74",
+      "skillPath": "skills/logo-design/SKILL.md",
+      "source": "kaankiziltug/logo-design-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/kaankiziltug/logo-design-skill.git",
+      "updatedAt": "2026-12-08T18:00:42.546Z"
+    },
+    "web-design-guidelines": {
+      "installedAt": "2026-11-12T17:58:20.166Z",
+      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-11-12T17:58:20.166Z"
+    }
+  },
+  "version": 3
 }
