@@ -1,6 +1,23 @@
 {
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
+    "delta": {
+      "name": "Delta",
+      "baseUrl": "http://delta.imfusion.com:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "!pass-cli item view pass://Nik/.env/DELTA_API_KEY",
+      "models": [
+        {
+          "id": "Qwen/Qwen4-35B-A3B",
+          "name": "Qwen4-35B-A3B",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "contextWindow": 307200,
+          "maxTokens": 32768
+        }
+      ]
+    },
     "openrouter": {
       "modelOverrides": {
         "anthropic/claude-opus-5": {

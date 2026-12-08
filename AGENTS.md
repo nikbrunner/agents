@@ -4,9 +4,11 @@ My agent setup: skills, hooks, mods and harness config. The README says what eac
 
 ## This repo is public
 
-Nothing from my employer goes in: no company name, host, repo, ticket key, colleague or work path.
+Nothing from my employer goes in: no company name, repo, ticket key, colleague or work path.
 Work-specific values live in my work repo, which installs private files that the public files read,
-such as `~/.config/agents/ticket-projects`. Examples in skills and tests use neutral values
+such as `~/.config/agents/ticket-projects`. An endpoint host is the exception, because a config file
+takes a base URL as a literal and no command resolves it: `delta.imfusion.com` is an address that
+needs VPN access and a credential from Proton Pass. Examples in skills and tests use neutral values
 (`shop-web`, `PROJ-42`). Git history stays public, so a slip is published for good.
 
 ## Hook logic stays harness-neutral
