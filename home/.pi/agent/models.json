@@ -2,7 +2,7 @@
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
     "delta": {
-      "name": "Delta",
+      "name": "ImFusion:Delta",
       "baseUrl": "http://delta.imfusion.com:8000/v1",
       "api": "openai-completions",
       "apiKey": "!pass-cli item view pass://Nik/.env/DELTA_API_KEY",
