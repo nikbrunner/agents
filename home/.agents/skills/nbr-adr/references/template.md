@@ -5,17 +5,18 @@
 
 ## Context
 
-<The situation and the question it raised.>
+<What this record decides, and the situation around it.>
+
+## Options
+
+- **<Option>.** <What it means, in a sentence or two.>
+- **<Option>.** <What it means, in a sentence or two.>
 
 ## Decision
 
 <The chosen option in one sentence.>
 
-- <One argument or rule per bullet, readable on its own.>
-
-Options that lost:
-
-- <Option>: <why it lost>
+- <One argument or rule per bullet, readable on its own, including why the other options lost.>
 
 ## Consequences
 

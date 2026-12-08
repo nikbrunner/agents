@@ -1,7 +1,7 @@
 ---
 name: nbr-adr
 description:
-  "Record decisions as small ADRs in `docs/adr/`, in Nygard's shape with MADR 2's Status and Date. Use when asked to write
+  "Record decisions as small ADRs in `docs/adr/`, in Nygard's shape with MADR 2's Status, Date and Options. Use when asked to write
   or record an ADR or a decision, and when asked to migrate a repo's docs into ADRs."
 argument-hint: "[migrate] [path]"
 ---
@@ -29,12 +29,15 @@ An obvious choice fails the bar and gets no ADR.
   title.
 - `docs/adr/README.md` lists every ADR in a `## Records` table: the ADR's four-digit number and title
   (`0001 Title`) linked to its file, and its status. The first ADR creates it.
-- The shape is Michael Nygard's, with the Status and Date bullets of MADR 2. A new ADR starts from
-  [`references/template.md`](references/template.md).
-- Context may be prose. Decision opens with the chosen option in one sentence, then lists its
-  arguments, one per bullet. Consequences is a list. Each bullet holds one point and stays true as
-  long as the decision stands.
-- Size follows the decision. A tiny one has two or three Decision bullets and no options that lost.
+- The shape is Michael Nygard's, with the Status and Date bullets and the considered options of
+  MADR 2. A new ADR starts from [`references/template.md`](references/template.md).
+- Context says what the record decides and the situation around it, and may be prose. Options sits
+  between Context and Decision: one bullet per option, its name in bold and a short description.
+  Decision opens with the chosen option in one sentence, then lists its arguments, one per bullet,
+  including why the other options lost. Consequences is a list. Each bullet holds one point and
+  stays true as long as the decision stands.
+- Size follows the decision. A tiny one has two or three Decision bullets and no Options section;
+  its alternative is one sentence in Context.
 - The last consequence names the check that enforces the decision by what it is, such as an oxlint
   rule, a unit test or review. The check's path sits next to the rule line in the topic doc.
 - The status is `Accepted`, or `Proposed` while an outside source such as a Confluence page waits
@@ -68,8 +71,8 @@ Done when every surveyed doc has been read, and every approved candidate has its
 
 ## Superseding
 
-When a decision changes, write a new ADR with the next number. Its options that lost name the
-dropped approach and why it lost. The old ADR stays, and its status becomes
+When a decision changes, write a new ADR with the next number. Its Options name the dropped
+approach, and its Decision says why it lost. The old ADR stays, and its status becomes
 `Superseded by [ADR <N>](<NNNN-slug>.md)`, in the file and in the Records table. Each topic doc's rule line moves its link to the new ADR.
 
 ## Topic docs
@@ -93,5 +96,5 @@ global `AGENTS.md` says. That is Excalidraw through the `excalidraw` MCP, with t
 
 - **Nygard, Documenting Architecture Decisions**:
   https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
-- **MADR 2 template**, the source of the Status and Date bullets:
+- **MADR 2 template**, the source of the Status and Date bullets and the considered options:
   https://github.com/adr/madr/blob/2.1.2/template/template.md
