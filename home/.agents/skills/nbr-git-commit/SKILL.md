@@ -64,18 +64,18 @@ Docs:    README.md, docs/       (AGENTS.md)
 Used when no source names one.
 
 ```
-[<ticket>] <summary>
+[<ticket>] <summary> (#<issue>)
 ```
 
 **Subject**: imperative mood ("add X", not "added X"), under 70 chars, focused on _why_ not _what_.
 No `type(scope):` prefix.
 
-**Ticket or issue**: when the commit is tied to one, prepend its key in square brackets:
-`[PROJ-123] add X`. For a GitHub issue, keep the hash inside the brackets: `[#22] add X`, never
-`[22] add X`. Omit the brackets when none applies.
+**Ticket or issue**: when the commit is tied to one, name it in the subject. A GitHub issue goes at
+the end: `add X (#22)`, so GitHub links it in every commit list, and the commit that finishes the
+issue carries `Closes #22` in its body. A ticket from another tracker, such as Jira, leads in square
+brackets: `[PROJ-123] add X`. Both parts are optional.
 
-**Breaking change**: `BREAKING:` after the optional ticket:
-`[PROJ-123] BREAKING: remove the v1 API`.
+**Breaking change**: `BREAKING:` starts the summary: `[PROJ-123] BREAKING: remove the v1 API`.
 
 **Body** (optional): for a large or non-obvious diff. Bullets, one change each, stating what changed
 and why in one short sentence, wrapped at 72 characters, never echoing the file list. Two changes
