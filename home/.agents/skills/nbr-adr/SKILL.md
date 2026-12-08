@@ -1,7 +1,7 @@
 ---
 name: nbr-adr
 description:
-  "Record decisions as small ADRs in `docs/adr/`, in the MADR minimal shape. Use when asked to write
+  "Record decisions as small ADRs in `docs/adr/`, in Nygard's shape with MADR 2's Status and Date. Use when asked to write
   or record an ADR or a decision, and when asked to migrate a repo's docs into ADRs."
 argument-hint: "[migrate] [path]"
 ---
@@ -27,45 +27,19 @@ An obvious choice fails the bar and gets no ADR.
 - One file per decision in `docs/adr/`, a folder the first ADR creates. The file name is
   `NNNN-slug.md`: the highest number in the folder plus one, in four digits, then a slug of the
   title.
-- The shape is MADR's minimal template. The file has no front matter: git holds the date, and every
-  ADR in the folder is in force.
-- Size follows the decision. Each section that adds nothing goes, Consequences included, so a tiny
-  decision is a title and one paragraph. A large one may grow into MADR's optional sections:
-  Decision Drivers, Confirmation, Pros and Cons of the Options.
-- ADRs in another shape, such as Nygard's Status, Context, Decision and Consequences, keep their
-  shape. Migration leaves them alone unless Nik asks.
-
-```markdown
-# <Short title: the problem and the chosen solution>
-
-## Context and Problem Statement
-
-<Two or three sentences: the situation and the question it raised.>
-
-## Considered Options
-
-- <Option A>
-- <Option B>, <why it lost, when that is not obvious>
-
-## Decision Outcome
-
-Chosen option: "<Option A>", because <reason>.
-
-### Consequences
-
-- Good, because <…>
-- Bad, because <…>
-```
-
-A tiny decision:
-
-```markdown
-# Every inventory action is a CLI command first
-
-Agents and the UI both act on the inventory, and an action that exists only in the UI is out of an
-agent's reach. Chosen option: "CLI command first, UI on top", because both get the same actions. A
-UI-only action with a command added later lets the two drift apart.
-```
+- `docs/adr/README.md` lists every ADR in a `## Records` table: the ADR's four-digit number and title
+  (`0001 Title`) linked to its file, and its status. The first ADR creates it.
+- The shape is Michael Nygard's, with the Status and Date bullets of MADR 2. A new ADR starts from
+  [`references/template.md`](references/template.md).
+- Context may be prose. Decision opens with the chosen option in one sentence, then lists its
+  arguments, one per bullet. Consequences is a list. Each bullet holds one point and stays true as
+  long as the decision stands.
+- Size follows the decision. A tiny one has two or three Decision bullets and no options that lost.
+- The last consequence names the check that enforces the decision by what it is, such as an oxlint
+  rule, a unit test or review. The check's path sits next to the rule line in the topic doc.
+- The status is `Accepted`, or `Proposed` while an outside source such as a Confluence page waits
+  for the team. An ADR's status line is the one part that changes after it lands.
+- ADRs in another shape keep their shape. Migration leaves them alone unless Nik asks.
 
 ## Write an ADR
 
@@ -73,10 +47,11 @@ UI-only action with a command added later lets the two drift apart.
    reply says which half it misses.
 2. Read the ADRs in `docs/adr/`. A decision that changes one of them follows
    [Superseding](#superseding).
-3. Write the ADR in the shape above, sized to the decision.
+3. Write the ADR in the shape above, sized to the decision, and add its row to the Records table.
 4. Give each topic doc on the subject its rule line with a link, as in [Topic docs](#topic-docs).
 
-Done when the ADR exists and every topic doc on its subject states the rule and links it.
+Done when the ADR exists, its row is in the Records table, and every topic doc on its subject
+states the rule and links it.
 
 ## Migrate a repo's docs
 
@@ -93,9 +68,9 @@ Done when every surveyed doc has been read, and every approved candidate has its
 
 ## Superseding
 
-When a decision changes, write a new ADR for the new decision. Its Considered Options names the
-dropped approach and why it lost. Number the new ADR first, then delete the old file; git keeps it.
-Search the repo for the old file name and point each link at the new ADR.
+When a decision changes, write a new ADR with the next number. Its options that lost name the
+dropped approach and why it lost. The old ADR stays, and its status becomes
+`Superseded by [ADR <N>](<NNNN-slug>.md)`, in the file and in the Records table. Each topic doc's rule line moves its link to the new ADR.
 
 ## Topic docs
 
@@ -116,6 +91,7 @@ global `AGENTS.md` says. That is Excalidraw through the `excalidraw` MCP, with t
 
 ## Sources of Truth
 
-- **MADR minimal template**: https://github.com/adr/madr/blob/4.0.0/template/adr-template-minimal.md
-- **MADR full template**, with the optional sections:
-  https://github.com/adr/madr/blob/4.0.0/template/adr-template.md
+- **Nygard, Documenting Architecture Decisions**:
+  https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+- **MADR 2 template**, the source of the Status and Date bullets:
+  https://github.com/adr/madr/blob/2.1.2/template/template.md
