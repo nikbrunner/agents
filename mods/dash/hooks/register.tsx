@@ -49,7 +49,7 @@ const lines = atom({ plugin: "dash", key: "lines" } as const, {
   removed: 0,
 });
 const tick = atom({ plugin: "dash", key: "tick" } as const, 0);
-const thread = atom({ plugin: "dash", key: "thread" } as const, "");
+const autoName = atom({ plugin: "dash", key: "autoName" } as const, "");
 const now = atom({ plugin: "dash", key: "now" } as const, "");
 const tool = atom({ plugin: "dash", key: "tool" } as const, "");
 const isHidden = atom({ plugin: "dash", key: "isHidden" } as const, false);
@@ -91,11 +91,10 @@ let prompts: string[] = [];
 let recent: string[] = [];
 let lastSummaryAt = 0;
 let isSummarizing = false;
-let isThreading = false;
+let isRetitling = false;
 let isReseating = false;
 let paneName = "";
 let customTitle = "";
-let isTopicNamed = false;
 let titleRun: Promise<void> | null = null;
 
 async function refreshGit($: EngineInterface) {
@@ -252,23 +251,14 @@ async function readTitle($: EngineInterface) {
   const found = raw.trim();
   if (!found) return;
   await update($, title, () => found);
-  if (kind !== "custom" || found === customTitle) return;
-  customTitle = found;
-  const topic = splitName(found)?.topic;
-  if (topic)
-    await update($, thread, (t) => {
-      isTopicNamed = !t;
-      return t || topic;
-    });
-  await syncPane($);
+  if (kind === "custom") customTitle = found;
+  await namePane($, found);
 }
 
-// A "<topic> · <persona>" name keeps its persona while the topic follows the thread line; any other name stays as given.
-async function syncPane($: EngineInterface) {
-  const split = splitName(customTitle);
-  const topic = await read($, thread);
-  const label = split ? `${topic || split.topic} · ${split.persona}` : customTitle || topic;
-  if (label) await namePane($, label);
+async function setName($: EngineInterface, name: string) {
+  await update($, title, () => name);
+  customTitle = name;
+  void namePane($, name);
 }
 
 async function namePane($: EngineInterface, name: string) {
@@ -317,9 +307,16 @@ async function refreshUsage($: EngineInterface) {
   await update($, usage, () => toUsage(u));
 }
 
-async function summarizeThread($: EngineInterface) {
-  if (isThreading) return;
-  isThreading = true;
+// A name the person gave, without a persona, stays as given; the dash's own names and Claude's generated one follow the topic.
+async function retitle($: EngineInterface) {
+  if (isRetitling) return;
+  const name = await read($, title);
+  const split = splitName(name);
+  const isOwn =
+    customTitle !== "" && !splitName(customTitle) && customTitle !== (await read($, autoName));
+  if (isOwn) return;
+  const current = split?.topic ?? name;
+  isRetitling = true;
   try {
     const r = await $.model.complete({
       model: MODEL,
@@ -329,16 +326,22 @@ async function summarizeThread($: EngineInterface) {
         "Repeat the current line word for word unless the work has clearly moved on. " +
         "Reply with one line of at most 5 words, sentence case, no quotes, no trailing period.",
       prompt: [
-        `Current line: ${(await read($, thread)) || "(none)"}`,
+        `Current line: ${current || "(none)"}`,
         `Developer prompts, oldest first:\n${prompts.map((p) => `- ${p.slice(0, 300)}`).join("\n")}`,
       ].join("\n\n"),
     });
-    if (r.isAnswered) {
-      await update($, thread, () => oneLine(r.text));
-      await syncPane($);
-    }
+    const topic = r.isAnswered ? oneLine(r.text) : "";
+    if (topic === "" || topic === current) return;
+    const renamed = split ? `${topic} · ${split.persona}` : topic;
+    const isRenamed = await $.command
+      .run({ command: "rename", args: renamed })
+      .then(() => true)
+      .catch(() => false);
+    if (!isRenamed) return;
+    await update($, autoName, () => renamed, { lasts: "transcript" });
+    await setName($, renamed);
   } finally {
-    isThreading = false;
+    isRetitling = false;
   }
 }
 
@@ -407,9 +410,7 @@ export const register: Register = (on) => {
           await new Promise<void>((done) => $.clock.after(1500, done));
           await refreshTitle($);
         }
-        // The name the session was given already says what its first prompt is about.
-        if (isTopicNamed) isTopicNamed = false;
-        else await summarizeThread($);
+        await retitle($);
       })();
     }
     queueGit($);
@@ -499,16 +500,8 @@ export const register: Register = (on) => {
   on("command.run", { command: "rename" }, async ($, e, next) => {
     const result = await next(e);
     const name = e.args.trim();
-    if (name !== "") {
-      await update($, title, () => name);
-      customTitle = name;
-      const topic = splitName(name)?.topic;
-      if (topic) {
-        await update($, thread, () => topic);
-        isTopicNamed = true;
-      }
-      void syncPane($);
-    } else void refreshTitle($);
+    if (name !== "") await setName($, name);
+    else void refreshTitle($);
     return result;
   });
 
@@ -609,7 +602,6 @@ async function draw(
   const c = await read($, cache);
   const ln = await read($, lines);
   const w = await read($, work);
-  const th = await read($, thread);
   const nw = await read($, now);
   await read($, tick);
   const at = await $.clock.now();
@@ -721,10 +713,8 @@ async function draw(
   );
   const current = tk.find((x) => x.status === "in_progress");
 
-  const lead = th.length;
-  const room = cols - 4 - lead;
-  const isNowShown = nw !== "" && (lead === 0 || room >= nw.length + 3);
-  const isLiveShown = live !== "" && isNowShown && room >= nw.length + live.length + 6;
+  const room = cols - 4;
+  const isLiveShown = live !== "" && nw !== "" && room >= nw.length + live.length + 6;
 
   const upstream = g?.upstream && g.upstream !== `origin/${g.branch}` ? g.upstream : undefined;
   const status = (
@@ -880,18 +870,11 @@ async function draw(
                   </Text>
                 )),
               )}
-            {(th !== "" || nw !== "") && (
+            {nw !== "" && (
               <Box flexDirection="column">
-                {th !== "" && (
-                  <Text bold wrap="wrap">
-                    {th}
-                  </Text>
-                )}
-                {nw !== "" && (
-                  <Text dimColor wrap="wrap">
-                    {nw}
-                  </Text>
-                )}
+                <Text dimColor wrap="wrap">
+                  {nw}
+                </Text>
                 {live !== "" && (
                   <Text dimColor wrap="truncate-end">
                     ↳ {live}
@@ -1116,16 +1099,10 @@ async function draw(
           )}
         </Box>
       )}
-      {(lead > 0 || nw !== "") && (
+      {nw !== "" && (
         <Box paddingX={1}>
           <Text wrap="truncate-end">
-            {th !== "" && <Text bold>{th}</Text>}
-            {isNowShown && (
-              <Text dimColor>
-                {lead > 0 ? " · " : ""}
-                {nw}
-              </Text>
-            )}
+            <Text dimColor>{nw}</Text>
             {isLiveShown && <Text dimColor> ↳ {live}</Text>}
           </Text>
         </Box>

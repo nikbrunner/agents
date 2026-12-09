@@ -2,7 +2,7 @@
 
 A session dashboard in the band above the prompt: repo and branch, changed files, the last commit,
 model and account, context window and usage limits, cache state and cost, open tasks, and a one-line
-summary of what the conversation is working on. At 150 columns and wider it splits into two columns.
+summary of what the agent is doing. At 150 columns and wider it splits into two columns.
 
 On a terminal of 144 columns and wider, the dash sits in a pane beside the transcript (fullscreen
 mode) and the band steps aside. `/dash side` opens that pane at any width; closing the pane brings
@@ -19,10 +19,12 @@ plugin.
 Pressing a changed file opens it in the `Editor` block of the current Rex session: in its nvim when
 one runs there, else as `nvim <file>` in its shell. The Edit tab then takes the focus.
 
-In Rex, the dash labels its pane with the line saying what the conversation is working on, so Rex's
-session switcher lists the pane by its topic. A session named `<topic> · <persona>` (`claude -n` or
-`/rename`) starts that line from its topic and keeps the persona in the label as the topic moves on.
-Any other name labels the pane as given.
+The dash shows one title, the session's name, and in Rex it labels its pane with the same name, so
+Rex's session switcher lists the pane by it. After each prompt the dash asks Haiku what the
+conversation is working on and, when the topic has moved on, renames the session with `/rename`. A
+session named `<topic> · <persona>` (`claude -n` or `/rename`) keeps its persona as the topic
+changes. A name you give yourself without a persona stays as given, and the dash asks nothing for it.
+The name the dash set last is kept with the conversation, so a resumed session carries on from it.
 
 ## Settings
 
@@ -42,5 +44,5 @@ config directory.
 
 ## Cost
 
-The one-line summaries come from small Haiku calls during the session, billed to the Claude account
-the session runs on.
+The one-line summaries and the topic of the session name come from small Haiku calls during the
+session, billed to the Claude account the session runs on.

@@ -60,7 +60,7 @@ declare module "claude-code" {
       cache: Cache;
       lines: { added: number; removed: number };
       tick: number;
-      thread: string;
+      autoName: string;
       now: string;
       tool: string;
       isHidden: boolean;
