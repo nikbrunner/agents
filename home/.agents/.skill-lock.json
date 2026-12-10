@@ -27,6 +27,16 @@
       "sourceUrl": "https://github.com/kaankiziltug/logo-design-skill.git",
       "updatedAt": "2026-12-08T18:00:42.546Z"
     },
+    "review-with-iter": {
+      "commit": "535e92058580f53b699ba3b71b7c87d1607f7c00",
+      "installedAt": "2026-12-09T11:32:22.833Z",
+      "skillFolderHash": "93d0ed7cc8fd5892bd077bb2429174d47d4f8a49",
+      "skillPath": "skills/review-with-iter/SKILL.md",
+      "source": "black-atom-industries/iter.nvim",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/black-atom-industries/iter.nvim.git",
+      "updatedAt": "2026-12-09T11:32:22.833Z"
+    },
     "web-design-guidelines": {
       "installedAt": "2026-11-12T17:58:20.166Z",
       "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
