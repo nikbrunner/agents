@@ -58,8 +58,9 @@ Every dispatch sets two things, each chosen from the task:
 The two are independent. Tokens are saved with the model and the brief, never by lowering the
 effort.
 
-A brief names the goal, the files, the question and the limits, so the subagent reads only what it
-needs. A follow-up goes to the agent that already holds the context. A fix gets one re-review scoped
+A brief names the goal, the files, the question, the limits and the skills to load, so the subagent
+reads only what it needs. Before dispatching, go through the available skills for the subagent's
+task, the way you would before doing it yourself, and name each one that applies. A follow-up goes to the agent that already holds the context. A fix gets one re-review scoped
 to it.
 
 In another session's pane, my input is a prompt line that a turn followed. Text waiting in the input
