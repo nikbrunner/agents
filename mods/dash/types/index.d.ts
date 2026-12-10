@@ -44,6 +44,8 @@ export type Agent = {
   style?: string;
 };
 
+export type Naming = { count: number; first: string[]; isFixed: boolean };
+
 export type Work = { cwd: string; turns: number };
 
 export type Cache = { hit?: number; lastAt?: number; misses: number; keptUntil?: number };
@@ -61,6 +63,7 @@ declare module "claude-code" {
       lines: { added: number; removed: number };
       tick: number;
       autoName: string;
+      naming: Naming | null;
       now: string;
       tool: string;
       isHidden: boolean;

@@ -27,6 +27,7 @@ test("a git event from outside the session refreshes the git rows", async ($, on
   on("session.model", () => ({ value: "claude-fable-5-2" }));
   on("session.id", () => ({ value: "s1" }));
   on("session.turns", () => ({ value: 0 }));
+  on("session.messages", () => ({ value: [] }) as never);
   on("session.usage", () => ({
     value: { context: { percent: 0, tokens: 0, window: 0 }, rateLimits: [], startedAt: 0 },
   }));

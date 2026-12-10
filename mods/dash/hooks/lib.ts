@@ -134,6 +134,70 @@ export function oneLine(text: string): string {
   return (text.split("\n").find((l) => l.trim() !== "") ?? "").trim().replace(/[.。]$/, "");
 }
 
+const PROVISIONAL_SYSTEM =
+  "You name a coding session from its first developer prompt. The developer finds the session again weeks later in a fuzzy picker, so name the area of work, not the current step: broad, plain and durable. If the prompt gives no clear task, name its most likely subject. Reply with 2 to 4 words in sentence case, no quotes, no trailing punctuation.";
+
+const SETTLE_SYSTEM =
+  "You give a coding session its lasting name from its first developer prompts. The developer finds the session again weeks later in a fuzzy picker, so name the area of work the prompts share, not the latest step: broad, plain and durable. Keep the current name word for word if it already fits. Reply with 2 to 4 words in sentence case, no quotes, no trailing punctuation.";
+
+export type NameStage = "provisional" | "settle";
+
+export function stage(promptCount: number, hasOwnName: boolean): NameStage | null {
+  if (hasOwnName) return null;
+  if (promptCount === 1) return "provisional";
+  if (promptCount === 3) return "settle";
+  return null;
+}
+
+export function namingRequest(
+  nameStage: NameStage,
+  current: string,
+  prompts: string[],
+): { system: string; prompt: string } {
+  return {
+    system: nameStage === "provisional" ? PROVISIONAL_SYSTEM : SETTLE_SYSTEM,
+    prompt: [
+      `Current name: ${current || "(none)"}`,
+      `Developer prompts, oldest first:\n${prompts
+        .slice(0, 3)
+        .map((p) => `- ${p.slice(0, 300)}`)
+        .join("\n")}`,
+    ].join("\n\n"),
+  };
+}
+
+const QUOTES = [
+  ['"', '"'],
+  ["'", "'"],
+  ["“", "”"],
+  ["‘", "’"],
+] as const;
+
+export function cleanName(text: string): string {
+  const line = (text.split("\n").find((l) => l.trim() !== "") ?? "").trim();
+  const quotes = QUOTES.find(
+    ([open, close]) => line.length >= 2 && line.startsWith(open) && line.endsWith(close),
+  );
+  const unquoted = quotes ? line.slice(1, -1) : line;
+  return unquoted
+    .replace(/[.。]+$/, "")
+    .slice(0, 60)
+    .trim();
+}
+
+const TYPED_ORIGINS = new Set(["composer", "bridge", "sdk"]);
+
+export function typedPrompt(e: {
+  text: string;
+  isMeta?: boolean;
+  command?: unknown;
+  origin?: { kind: string };
+}): string | undefined {
+  if (e.isMeta || e.command || !e.origin || !TYPED_ORIGINS.has(e.origin.kind)) return undefined;
+  const text = e.text.replace(/\r\n?/g, "\n").trim();
+  return text === "" || text.startsWith("/") ? undefined : text;
+}
+
 export function splitName(name: string): { topic: string; persona: string } | undefined {
   const at = name.lastIndexOf(" · ");
   return at > 0 ? { topic: name.slice(0, at), persona: name.slice(at + 3) } : undefined;

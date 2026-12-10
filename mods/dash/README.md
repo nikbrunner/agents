@@ -20,11 +20,20 @@ Pressing a changed file opens it in the `Editor` block of the current Rex sessio
 one runs there, else as `nvim <file>` in its shell. The Edit tab then takes the focus.
 
 The dash shows one title, the session's name, and in Rex it labels its pane with the same name, so
-Rex's session switcher lists the pane by it. After each prompt the dash asks Haiku what the
-conversation is working on and, when the topic has moved on, renames the session with `/rename`. A
-session named `<topic> · <persona>` (`claude -n` or `/rename`) keeps its persona as the topic
-changes. A name you give yourself without a persona stays as given, and the dash asks nothing for it.
-The name the dash set last is kept with the conversation, so a resumed session carries on from it.
+Rex's session switcher lists the pane by it. The name is short, broad and settles early: after the
+first prompt the dash asks Haiku for a provisional name, and after the third prompt for the lasting
+one, which keeps the current name when it still fits. The dash renames the session with `/rename`.
+The second prompt and every prompt after the third leave the name alone.
+
+Only what you type counts as a prompt: slash commands, skill and template expansions, messages from
+other sessions, task notifications and prompts that plugins or buttons send do not. The dash keeps
+the count and the first three prompts with the conversation, so a resume or a compaction carries
+them on and a session past its third prompt keeps its name.
+
+A session named `<topic> · <persona>` (`claude -n` or `/rename`) keeps its persona; only the topic
+is named. A name you give yourself without a persona stays as given, and the dash asks nothing for
+it. A `/rename` you run while the dash is asking Haiku wins. The name the dash set last is kept with
+the conversation as well.
 
 ## Settings
 

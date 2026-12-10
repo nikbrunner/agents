@@ -7,10 +7,11 @@ import type {
   SessionUsage,
 } from "claude-code";
 
-import type { Agent, Task, Usage } from "../types";
+import type { Agent, Naming, Task, Usage } from "../types";
 import {
   bar,
   byNumericName,
+  cleanName,
   clip,
   clock,
   describeCall,
@@ -19,11 +20,14 @@ import {
   fileTree,
   heat,
   keepwarmDeadline,
+  namingRequest,
   oneLine,
   parseGit,
   planName,
   prettyModel,
   splitName,
+  stage,
+  typedPrompt,
   until,
 } from "./lib";
 
@@ -50,6 +54,7 @@ const lines = atom({ plugin: "dash", key: "lines" } as const, {
 });
 const tick = atom({ plugin: "dash", key: "tick" } as const, 0);
 const autoName = atom({ plugin: "dash", key: "autoName" } as const, "");
+const naming = atom({ plugin: "dash", key: "naming" } as const, null);
 const now = atom({ plugin: "dash", key: "now" } as const, "");
 const tool = atom({ plugin: "dash", key: "tool" } as const, "");
 const isHidden = atom({ plugin: "dash", key: "isHidden" } as const, false);
@@ -87,11 +92,10 @@ let isGitQueued = false;
 let gitWatch: string[] = [];
 let gitStamp = "";
 let prompt = "";
-let prompts: string[] = [];
 let recent: string[] = [];
 let lastSummaryAt = 0;
 let isSummarizing = false;
-let isRetitling = false;
+let namePass: Promise<void> = Promise.resolve();
 let isReseating = false;
 let paneName = "";
 let customTitle = "";
@@ -307,42 +311,68 @@ async function refreshUsage($: EngineInterface) {
   await update($, usage, () => toUsage(u));
 }
 
-// A name the person gave, without a persona, stays as given; the dash's own names and Claude's generated one follow the topic.
-async function retitle($: EngineInterface) {
-  if (isRetitling) return;
+async function isOwnName($: EngineInterface) {
+  return customTitle !== "" && !splitName(customTitle) && customTitle !== (await read($, autoName));
+}
+
+// The transcript of a session that predates the stored count already holds its history, and such a session keeps its name.
+async function seedNaming($: EngineInterface) {
+  const held = await read($, naming);
+  if (held) return held;
+  const past = await $.session.messages({ last: 1 });
+  if ("deny" in past) return null;
+  const seed = { count: 0, first: [], isFixed: past.length > 0 };
+  return update($, naming, (n) => n ?? seed, { lasts: "transcript" });
+}
+
+async function countPrompt($: EngineInterface, text: string) {
+  if (!(await seedNaming($))) return null;
+  return update(
+    $,
+    naming,
+    (n) =>
+      n && {
+        count: n.count + 1,
+        first: n.first.length < 3 ? [...n.first, text.slice(0, 300)] : n.first,
+        isFixed: n.isFixed,
+      },
+    { lasts: "transcript" },
+  );
+}
+
+async function retitle($: EngineInterface, n: Naming) {
+  const sessionId = await $.session.id();
+  namePass = namePass.then(() => nameSession($, n, sessionId)).catch(() => undefined);
+}
+
+async function nameSession($: EngineInterface, n: Naming, sessionId: string) {
+  if ((await $.session.id()) !== sessionId) return;
   const name = await read($, title);
+  const nameStage = stage(n.count, n.isFixed || (await isOwnName($)));
+  if (!nameStage) return;
   const split = splitName(name);
-  const isOwn =
-    customTitle !== "" && !splitName(customTitle) && customTitle !== (await read($, autoName));
-  if (isOwn) return;
   const current = split?.topic ?? name;
-  isRetitling = true;
-  try {
-    const r = await $.model.complete({
-      model: MODEL,
-      maxTokens: 30,
-      system:
-        "You say what a coding conversation is working on right now: the thread its latest prompts share, not only the last step. " +
-        "Repeat the current line word for word unless the work has clearly moved on. " +
-        "Reply with one line of at most 5 words, sentence case, no quotes, no trailing period.",
-      prompt: [
-        `Current line: ${current || "(none)"}`,
-        `Developer prompts, oldest first:\n${prompts.map((p) => `- ${p.slice(0, 300)}`).join("\n")}`,
-      ].join("\n\n"),
-    });
-    const topic = r.isAnswered ? oneLine(r.text) : "";
-    if (topic === "" || topic === current) return;
-    const renamed = split ? `${topic} · ${split.persona}` : topic;
-    const isRenamed = await $.command
-      .run({ command: "rename", args: renamed })
-      .then(() => true)
-      .catch(() => false);
-    if (!isRenamed) return;
-    await update($, autoName, () => renamed, { lasts: "transcript" });
-    await setName($, renamed);
-  } finally {
-    isRetitling = false;
-  }
+  const r = await $.model.complete({
+    model: MODEL,
+    maxTokens: 30,
+    ...namingRequest(nameStage, current, n.first),
+  });
+  const topic = r.isAnswered ? cleanName(r.text) : "";
+  if (topic === "" || topic === current) return;
+  if (
+    (await $.session.id()) !== sessionId ||
+    (await read($, title)) !== name ||
+    (await isOwnName($))
+  )
+    return;
+  const renamed = split ? `${topic} · ${split.persona}` : topic;
+  const isRenamed = await $.command
+    .run({ command: "rename", args: renamed })
+    .then(() => true)
+    .catch(() => false);
+  if (!isRenamed) return;
+  await update($, autoName, () => renamed, { lasts: "transcript" });
+  await setName($, renamed);
 }
 
 async function summarizeNow($: EngineInterface, answer: string, isDone: boolean) {
@@ -374,6 +404,7 @@ async function summarizeNow($: EngineInterface, answer: string, isDone: boolean)
 
 export const register: Register = (on) => {
   on("session.start", async ($, e, next) => {
+    await seedNaming($);
     await $.command.register({
       name: "dash",
       description: "Hide or show the dash; `side` moves it to a side pane",
@@ -401,16 +432,17 @@ export const register: Register = (on) => {
     recent = [];
     lastSummaryAt = 0;
     if (e.text.trim() !== "" && !e.text.startsWith("/")) {
-      prompts = [...prompts, e.text].slice(-5);
       void update($, now, () => "Reading the request");
+      const typed = typedPrompt(e);
+      const n = typed === undefined ? null : await countPrompt($, typed);
       void (async () => {
         if (!customTitle) await refreshTitle($);
         // The transcript, and the name in it, is written just after the session's first prompt.
-        if (!customTitle && prompts.length === 1) {
+        if (!customTitle && n?.count === 1) {
           await new Promise<void>((done) => $.clock.after(1500, done));
           await refreshTitle($);
         }
-        await retitle($);
+        if (n) void retitle($, n);
       })();
     }
     queueGit($);

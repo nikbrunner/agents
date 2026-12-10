@@ -2,6 +2,7 @@ import { expect, test } from "claude-code/testing";
 
 import {
   byNumericName,
+  cleanName,
   clock,
   describeCall,
   editDelta,
@@ -11,6 +12,8 @@ import {
   parseGit,
   planName,
   prettyModel,
+  stage,
+  typedPrompt,
 } from "../hooks/lib";
 
 test("prettyModel names the model like the status line", async () => {
@@ -99,4 +102,51 @@ test("fileTree nests files under folders, merging folders with one child", async
     "    SKILL.md",
     "README.md",
   ]);
+});
+
+test("stage names the pass a prompt count and an owned name call for", async () => {
+  const table = [
+    [0, false, null],
+    [1, false, "provisional"],
+    [2, false, null],
+    [3, false, "settle"],
+    [4, false, null],
+    [12, false, null],
+    [1, true, null],
+    [3, true, null],
+  ] as const;
+  for (const [count, hasOwnName, expected] of table) {
+    expect(stage(count, hasOwnName)).toBe(expected);
+  }
+});
+
+test("cleanName cuts a model answer down to one plain line", async () => {
+  const table = [
+    ["Session naming", "Session naming"],
+    ['  "Session naming"  ', "Session naming"],
+    ["“Session naming”", "Session naming"],
+    ["'Session naming'", "Session naming"],
+    ["Session naming...", "Session naming"],
+    ["Session naming。", "Session naming"],
+    ["\n\nSession naming\nsecond line", "Session naming"],
+    [`${"a".repeat(59)} b`, "a".repeat(59)],
+    ["", ""],
+  ] as const;
+  for (const [input, expected] of table) {
+    expect(cleanName(input)).toBe(expected);
+  }
+});
+
+test("typedPrompt keeps what the developer typed", async () => {
+  const composer = { kind: "composer" };
+  expect(typedPrompt({ text: " Fix it\r\nnow ", origin: composer })).toBe("Fix it\nnow");
+  expect(typedPrompt({ text: "Fix it", origin: { kind: "bridge" } })).toBe("Fix it");
+  expect(typedPrompt({ text: "Fix it", origin: { kind: "sdk" } })).toBe("Fix it");
+  expect(typedPrompt({ text: "/review", origin: composer })).toBeUndefined();
+  expect(typedPrompt({ text: "  ", origin: composer })).toBeUndefined();
+  expect(typedPrompt({ text: "Fix it", isMeta: true, origin: composer })).toBeUndefined();
+  expect(typedPrompt({ text: "Fix it", command: {}, origin: composer })).toBeUndefined();
+  expect(typedPrompt({ text: "Fix it", origin: { kind: "peer" } })).toBeUndefined();
+  expect(typedPrompt({ text: "Fix it", origin: { kind: "plugin" } })).toBeUndefined();
+  expect(typedPrompt({ text: "Fix it" })).toBeUndefined();
 });
