@@ -50,6 +50,12 @@
     "excalidraw": {
       "type": "http",
       "url": "https://api.excalidraw.com/api/v1/mcp"
+    },
+    "paper": {
+      "type": "stdio",
+      "command": "/Applications/Paper.app/Contents/Resources/app.asar.unpacked/dist/cli-bin/darwin-arm64/paper",
+      "args": ["mcp"],
+      "env": {}
     }
   }
 }
