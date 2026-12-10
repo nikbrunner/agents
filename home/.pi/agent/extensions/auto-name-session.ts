@@ -1,10 +1,21 @@
 import { complete } from "@earendil-works/pi-ai/compat";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import {
-	extractUserText,
+	AUTO_NAME_ENTRY_TYPE,
+	buildNameMessage,
+	collectPrompts,
 	findAutoNameModel,
+	hasOwnName,
+	isLegacySession,
+	MAX_RECORDED_PROMPTS,
+	type NamingStage,
+	PROMPT_ENTRY_TYPE,
+	PROVISIONAL_SYSTEM_PROMPT,
 	sanitizeSessionName,
-	shouldArmAutoNaming,
+	SETTLE_SYSTEM_PROMPT,
+	stage,
+	tracksPrompts,
+	typedPrompt,
 } from "./lib/auto-name-session";
 
 const AUTO_NAME_MODEL = {
@@ -12,38 +23,22 @@ const AUTO_NAME_MODEL = {
 	id: "deepseek/deepseek-v4.1-flash-1017",
 } as const;
 
-const SYSTEM_PROMPT = `You create searchable session titles for coding and technical work.
-The user uses these titles later to find old sessions, so prefer memorable, specific words over generic summaries.
-Return exactly one title based only on the user's first message.
-
-Rules:
-- Prefer 2 to 6 words
-- Use Title Case
-- Include the task, feature, bug, file, package, command, model, or error when clear
-- Avoid generic titles like Coding Help, Fix Bug, Update Code, or New Session
-- If the message is vague, conversational, or lacks a clear task, return a funny but compact coding-themed title
-- Funny fallback titles should be memorable, not random; examples: Mystery Bug Goblin, Keyboard Goblin Hour, Undefined Behavior Club
-- No quotes
-- No markdown
-- No labels like Title:
-- No trailing punctuation
-- Maximum 60 characters`;
+const SYSTEM_PROMPTS: Record<NamingStage, string> = {
+	provisional: PROVISIONAL_SYSTEM_PROMPT,
+	settle: SETTLE_SYSTEM_PROMPT,
+};
 
 export default function autoNameSessionExtension(pi: ExtensionAPI): void {
 	let sessionToken = 0;
-	let armed = false;
-	let pending = false;
+	let queue = Promise.resolve();
 
-	pi.on("session_start", (_event, ctx) => {
+	pi.on("session_start", () => {
 		sessionToken += 1;
-		armed = shouldArmAutoNaming(ctx.sessionManager.getBranch(), pi.getSessionName());
-		pending = false;
+		queue = Promise.resolve();
 	});
 
 	pi.on("session_shutdown", () => {
 		sessionToken += 1;
-		armed = false;
-		pending = false;
 	});
 
 	pi.on("before_agent_start", async (event) => {
@@ -54,36 +49,64 @@ export default function autoNameSessionExtension(pi: ExtensionAPI): void {
 		};
 	});
 
-	pi.on("message_end", (event, ctx) => {
-		if (!armed || pending || pi.getSessionName()) return;
-		if (event.message.role !== "user") return;
+	pi.on("input", (event, ctx) => {
+		const branch = ctx.sessionManager.getBranch();
+		if (isLegacySession(branch)) return { action: "continue" };
 
-		const prompt = extractUserText(event.message.content);
-		armed = false;
-		if (!prompt) return;
+		const prompt = typedPrompt(event.text, event.source);
+		if (!prompt) {
+			if (!tracksPrompts(branch)) pi.appendEntry(PROMPT_ENTRY_TYPE);
+			return { action: "continue" };
+		}
 
-		pending = true;
-		const token = sessionToken;
-		const hasUI = ctx.hasUI;
+		const recorded = collectPrompts(branch);
+		if (recorded.length >= MAX_RECORDED_PROMPTS) return { action: "continue" };
 
-		if (hasUI) ctx.ui.notify("Auto-naming session…", "info");
+		const prompts = [...recorded, prompt];
+		pi.appendEntry(PROMPT_ENTRY_TYPE, { text: prompt });
 
-		generateSessionName(prompt, ctx)
-			.then((name) => {
-				if (!name || token !== sessionToken || pi.getSessionName()) return;
-				pi.setSessionName(name);
-				if (hasUI) ctx.ui.notify(`Session named: ${name}`, "info");
-			})
-			.catch((error: unknown) => {
-				console.error("[auto-name-session] Failed to generate session name:", error);
-			})
-			.finally(() => {
-				if (token === sessionToken) pending = false;
-			});
+		const namingStage = stage(prompts.length, hasOwnName(ctx.sessionManager.getEntries(), pi.getSessionName()));
+		if (namingStage) queueNaming(namingStage, prompts, ctx);
+		return { action: "continue" };
 	});
+
+	function queueNaming(namingStage: NamingStage, prompts: ReadonlyArray<string>, ctx: ExtensionContext): void {
+		const token = sessionToken;
+		queue = queue.then(() => runNaming(token, namingStage, prompts, ctx));
+	}
+
+	async function runNaming(
+		token: number,
+		namingStage: NamingStage,
+		prompts: ReadonlyArray<string>,
+		ctx: ExtensionContext,
+	): Promise<void> {
+		try {
+			if (token !== sessionToken) return;
+			const currentName = pi.getSessionName();
+			if (hasOwnName(ctx.sessionManager.getEntries(), currentName)) return;
+
+			const hasUI = ctx.hasUI;
+			if (hasUI) ctx.ui.notify("Auto-naming session…", "info");
+
+			const name = await generateSessionName(namingStage, currentName, prompts, ctx);
+			if (!name || name === currentName || token !== sessionToken || pi.getSessionName() !== currentName) return;
+
+			pi.setSessionName(name);
+			pi.appendEntry(AUTO_NAME_ENTRY_TYPE, { name });
+			if (hasUI) ctx.ui.notify(`Session named: ${name}`, "info");
+		} catch (error: unknown) {
+			console.error("[auto-name-session] Failed to generate session name:", error);
+		}
+	}
 }
 
-async function generateSessionName(prompt: string, ctx: ExtensionContext): Promise<string | undefined> {
+async function generateSessionName(
+	namingStage: NamingStage,
+	currentName: string | undefined,
+	prompts: ReadonlyArray<string>,
+	ctx: ExtensionContext,
+): Promise<string | undefined> {
 	const model = findAutoNameModel((provider, id) => ctx.modelRegistry.find(provider, id), AUTO_NAME_MODEL);
 	if (!model) {
 		console.warn("[auto-name-session] Model not found");
@@ -99,11 +122,11 @@ async function generateSessionName(prompt: string, ctx: ExtensionContext): Promi
 	const response = await complete(
 		model,
 		{
-			systemPrompt: SYSTEM_PROMPT,
+			systemPrompt: SYSTEM_PROMPTS[namingStage],
 			messages: [
 				{
 					role: "user",
-					content: [{ type: "text", text: prompt }],
+					content: [{ type: "text", text: buildNameMessage(currentName, prompts) }],
 					timestamp: Date.now(),
 				},
 			],
