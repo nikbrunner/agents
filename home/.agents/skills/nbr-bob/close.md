@@ -18,8 +18,7 @@ Run each step for every circle.
 5. Log the private day with `nbr-log`, and run what the circle skills add to the close.
 6. Create tomorrow's notes the way step 1 of [open.md](open.md) does, so the morning starts from
    them, and name tomorrow's first meeting to Nik; preparation it needs becomes a todo in tomorrow's
-   note. Carried context names dates, never "today" or "yesterday". Then mark every carried todo
-   `[>]` in today's notes; a template's routine checks stay as they are.
+   note. Carried context names dates, never "today" or "yesterday".
 7. Reflect on the day with `nbr-self-reflection`: the corrections Nik made, the calls that went
    wrong and the ones that held. Bring the proposals to Nik and change a skill only on his yes.
 8. Ask Nik in prose, as the reply's last line, whether to commit each circle's notes repo as

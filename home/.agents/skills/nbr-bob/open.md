@@ -4,7 +4,8 @@ Run each step for every circle, plus what the circle skill adds to the open.
 
 1. Create today's note in every circle from its template. Carry over the last note's open todos
    (`[ ]`, `[~]`, `[>]`) with their handoff links, by the carry rule in [filing.md](filing.md), plus
-   what the circle skill adds. In a circle with a block calendar, propose the first one or two
+   what the circle skill adds. Then mark every carried todo `[>]` in the last note; a template's
+   routine checks stay as they are. In a circle with a block calendar, propose the first one or two
    blocks from the note's focus todos, placed around the day's meetings, and create them on Nik's
    yes, as [blocks.md](blocks.md) says.
 2. Run the circle skill's checks (tickets, PR hosts) and give Nik the news since his last day: what
