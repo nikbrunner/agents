@@ -9,6 +9,11 @@
       "url": "http://lgwebostv.local:8802/mcp",
       "headers": { "Authorization": "!cat ~/.config/cytv/bearer" },
       "description": "LG TV home screen (CleanYourTV): apps, inputs, notifications, volume, theme"
+    },
+    "paper": {
+      "command": "/Applications/Paper.app/Contents/Resources/app.asar.unpacked/dist/cli-bin/darwin-arm64/paper",
+      "args": ["mcp"],
+      "description": "Paper design canvas: read and write documents, frames and layers"
     }
   }
 }
