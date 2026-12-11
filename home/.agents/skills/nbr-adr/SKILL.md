@@ -1,8 +1,9 @@
 ---
 name: nbr-adr
 description:
-  "Record decisions as small ADRs in `docs/adr/`, in Nygard's shape with MADR 2's Status, Date and Options. Use when asked to write
-  or record an ADR or a decision, and when asked to migrate a repo's docs into ADRs."
+  "Record decisions as small ADRs in `docs/adr/`, in Nygard's shape with MADR 2's Status, Date and
+  Options. Use when asked to write or record an ADR or a decision, and when asked to migrate a
+  repo's docs into ADRs."
 argument-hint: "[migrate] [path]"
 ---
 
@@ -27,8 +28,8 @@ An obvious choice fails the bar and gets no ADR.
 - One file per decision in `docs/adr/`, a folder the first ADR creates. The file name is
   `NNNN-slug.md`: the highest number in the folder plus one, in four digits, then a slug of the
   title.
-- `docs/adr/README.md` lists every ADR in a `## Records` table: the ADR's four-digit number and title
-  (`0001 Title`) linked to its file, and its status. The first ADR creates it.
+- `docs/adr/README.md` lists every ADR in a `## Records` table: the ADR's four-digit number and
+  title (`0001 Title`) linked to its file, and its status. The first ADR creates it.
 - The shape is Michael Nygard's, with the Status and Date bullets and the considered options of
   MADR 2. A new ADR starts from [`references/template.md`](references/template.md).
 - Context says what the record decides and the situation around it, and may be prose. Options sits
@@ -53,8 +54,8 @@ An obvious choice fails the bar and gets no ADR.
 3. Write the ADR in the shape above, sized to the decision, and add its row to the Records table.
 4. Give each topic doc on the subject its rule line with a link, as in [Topic docs](#topic-docs).
 
-Done when the ADR exists, its row is in the Records table, and every topic doc on its subject
-states the rule and links it.
+Done when the ADR exists, its row is in the Records table, and every topic doc on its subject states
+the rule and links it.
 
 ## Migrate a repo's docs
 
@@ -73,7 +74,8 @@ Done when every surveyed doc has been read, and every approved candidate has its
 
 When a decision changes, write a new ADR with the next number. Its Options name the dropped
 approach, and its Decision says why it lost. The old ADR stays, and its status becomes
-`Superseded by [ADR <N>](<NNNN-slug>.md)`, in the file and in the Records table. Each topic doc's rule line moves its link to the new ADR.
+`Superseded by [ADR <N>](<NNNN-slug>.md)`, in the file and in the Records table. Each topic doc's
+rule line moves its link to the new ADR.
 
 ## Topic docs
 

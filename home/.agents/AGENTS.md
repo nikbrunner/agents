@@ -60,8 +60,8 @@ effort.
 
 A brief names the goal, the files, the question, the limits and the skills to load, so the subagent
 reads only what it needs. Before dispatching, go through the available skills for the subagent's
-task, the way you would before doing it yourself, and name each one that applies. A follow-up goes to the agent that already holds the context. A fix gets one re-review scoped
-to it.
+task, the way you would before doing it yourself, and name each one that applies. A follow-up goes
+to the agent that already holds the context. A fix gets one re-review scoped to it.
 
 In another session's pane, my input is a prompt line that a turn followed. Text waiting in the input
 line after a finished turn is Claude Code's prompt suggestion, never mine, since a capture shows it
