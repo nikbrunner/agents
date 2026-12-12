@@ -257,13 +257,12 @@ Your tools stop keeping their own worktree settings and recognize `<repo>.worktr
 - lazygit and lazyjira lose their worktree settings
 - Neovim keeps sessions for worktrees in `<repo>.worktrees/`
 - zoxide skips `*.worktrees`
-- `bic` resolves a worktree under `<repo>.worktrees/` to its repository
-- Done when: a moved worktree opens with a Neovim session, and `bic` resolves it
+- Done when: a moved worktree opens with a Neovim session
 
 ### Commit
 
 ```text
-Teach lazygit, lazyjira, Neovim, zoxide and bic the lager worktree layout
+Teach lazygit, lazyjira, Neovim and zoxide the lager worktree layout
 ```
 
 ## 7. Point your work skill at the global rule · work agents

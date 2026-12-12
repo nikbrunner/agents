@@ -185,15 +185,6 @@
         ]
       },
       {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/repos/nikbrunner/agents/hooks/run record-repo-root"
-          }
-        ]
-      },
-      {
         "hooks": [
           {
             "type": "command",
@@ -204,14 +195,6 @@
       }
     ],
     "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/repos/nikbrunner/agents/hooks/run record-repo-root"
-          }
-        ]
-      },
       {
         "hooks": [
           {
