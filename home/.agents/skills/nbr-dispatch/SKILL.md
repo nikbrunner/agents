@@ -66,7 +66,9 @@ Start the agent in the session's Agents tab, never in Edit or Shells. Find the t
 `rex window ls -s "$session" --json` (the window labelled `Agents`); a pane sits in it when its
 `window_id` in `rex block ls -s "$session" --json` matches. Take the tab's first pane whose
 foreground is a shell with an empty prompt (`rex block call … process`, `rex capture`). None idle:
-split a new pane in the Agents tab (the `rex` skill has the command) and type the line there. Type
+split a new pane in the Agents tab (the `rex` skill has the command) and type the line there. Anchor
+the split on a docked pane, such as this session's own when it sits in the Agents tab: a popup (an
+iter.nvim review, for one) belongs to the tab too, and a split of it lands inside the popup. Type
 one line into the pane:
 
 ```sh
