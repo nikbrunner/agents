@@ -7,7 +7,7 @@ import type {
   SessionUsage,
 } from "claude-code";
 
-import type { Agent, Naming, Task, Usage } from "../types";
+import type { Agent, Issue, Naming, Pr, Task, Usage } from "../types";
 import {
   bar,
   byNumericName,
@@ -20,9 +20,11 @@ import {
   fileTree,
   heat,
   keepwarmDeadline,
+  lastIssue,
   namingRequest,
   oneLine,
   parseGit,
+  parsePr,
   planName,
   prettyModel,
   splitName,
@@ -37,6 +39,8 @@ const PANE = "dash";
 const SUMMARY_INTERVAL_MS = 10_000;
 
 const git = atom({ plugin: "dash", key: "git" } as const, null);
+const pr = atom({ plugin: "dash", key: "pr" } as const, null);
+const mentioned = atom({ plugin: "dash", key: "mentioned" } as const, null);
 const agent = atom({ plugin: "dash", key: "agent" } as const, {
   model: "",
 });
@@ -91,6 +95,10 @@ let home = "";
 let isGitQueued = false;
 let gitWatch: string[] = [];
 let gitStamp = "";
+let prBranch: string | undefined;
+let ticketProjects: string[] = [];
+let ticketBase = "";
+let tickets: Promise<void> | null = null;
 let prompt = "";
 let recent: string[] = [];
 let lastSummaryAt = 0;
@@ -123,7 +131,50 @@ async function refreshGit($: EngineInterface) {
     .map((l) => l.slice(8));
   const root = (await $.session.repo())?.root ?? cwd;
   const repo = root.split("/").pop() ?? root;
-  await update($, git, () => (run.exitCode === 0 ? parseGit(repo, run.stdout) : null));
+  const g = await update($, git, () => (run.exitCode === 0 ? parseGit(repo, run.stdout) : null));
+  if (g?.branch !== prBranch) void refreshPr($, g?.branch);
+}
+
+const FIND_PR = `
+case "$(git remote get-url origin 2>/dev/null)" in
+  *github.com*) gh pr view --json number,title,url,state,closingIssuesReferences --jq 'select(.state == "OPEN") | [.number, .title, .url, (.closingIssuesReferences[0].number // ""), (.closingIssuesReferences[0].url // "")] | @tsv' ;;
+  *bitbucket*) bkt pr list --json --limit 0 | jq -r --arg b "$1" '.pull_requests[] | select(.fromRef.displayId == $b) | [.id, .title, .links.self[0].href] | @tsv' ;;
+esac
+`;
+
+async function refreshPr($: EngineInterface, branch: string | undefined) {
+  prBranch = branch;
+  if (!branch) return;
+  const run = await $.process.run(["sh", "-c", FIND_PR, "sh", branch], {
+    cwd: await $.session.cwd(),
+    timeoutMs: 10_000,
+  });
+  await update($, pr, () => parsePr(branch, run.stdout));
+}
+
+// A reload of the mod skips session.start, so the first reader loads the files.
+function loadTickets($: EngineInterface) {
+  tickets ??= readTickets($);
+  return tickets;
+}
+
+// A private work install writes both files: Jira project keys, one per line, and the Jira base URL.
+async function readTickets($: EngineInterface) {
+  try {
+    const dir = `${await $.env.get("HOME")}/.config/agents`;
+    const text = (f: string) => $.fs.read(`${dir}/${f}`).catch(() => "");
+    ticketProjects = (await text("ticket-projects"))
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    ticketBase = (await text("ticket-url")).trim();
+  } catch {}
+}
+
+async function noteIssue($: EngineInterface, text: string) {
+  await loadTickets($);
+  const found = lastIssue(text, ticketProjects, ticketBase);
+  if (found) await update($, mentioned, () => found, { lasts: "transcript" });
 }
 
 function queueGit($: EngineInterface) {
@@ -413,6 +464,7 @@ export const register: Register = (on) => {
     if (!(await read($, isHidden)) && !(await read($, isPaneClosed)))
       void $.ui.open({ id: PANE, title: "Dash" });
     await loadAgent($);
+    await loadTickets($);
     void refreshTitle($);
     void refreshWork($);
     void refreshGit($);
@@ -434,6 +486,7 @@ export const register: Register = (on) => {
     if (e.text.trim() !== "" && !e.text.startsWith("/")) {
       void update($, now, () => "Reading the request");
       const typed = typedPrompt(e);
+      if (typed !== undefined) void noteIssue($, typed);
       const n = typed === undefined ? null : await countPrompt($, typed);
       void (async () => {
         if (!customTitle) await refreshTitle($);
@@ -542,6 +595,8 @@ export const register: Register = (on) => {
     if (!e.agentId) {
       await update($, tool, () => "");
       void summarizeNow($, "answer" in e ? e.answer : "", true);
+      if ("answer" in e) void noteIssue($, e.answer);
+      void read($, git).then((g) => refreshPr($, g?.branch));
       void refreshTitle($);
       void refreshWork($);
       void refreshStyle($);
@@ -609,7 +664,7 @@ async function draw(
   isSide = false,
 ) {
   const els = $.ui.resolve(e);
-  const { Box, Text, Button } = els;
+  const { Box, Text, Button, Link } = els;
   // The desktop app's font carries no Nerd Font glyphs and lays text out proportionally.
   const isDesktop = e.surface === "desktop";
   const Svg = "Svg" in els ? els.Svg : undefined;
@@ -627,6 +682,29 @@ async function draw(
       </Text>
     );
   const g = await read($, git);
+  const storedPr: Pr | null = await read($, pr);
+  const p = g?.branch && storedPr?.branch === g.branch ? storedPr : null;
+  await loadTickets($);
+  const issue: Issue | null =
+    (g?.branch ? lastIssue(g.branch, ticketProjects, ticketBase) : null) ??
+    p?.issue ??
+    (await read($, mentioned));
+  const na = <Text dimColor>n/a</Text>;
+  const prLink = p ? (
+    <Link href={p.url}>
+      <Text color="suggestion">#{p.number}</Text>
+      <Text> {p.title}</Text>
+    </Link>
+  ) : (
+    na
+  );
+  const issueLink = issue ? (
+    <Link href={issue.url}>
+      <Text color="suggestion">{issue.label}</Text>
+    </Link>
+  ) : (
+    na
+  );
   const a: Agent = await read($, agent);
   const t = await read($, title);
   const tk = await read($, tasks);
@@ -948,6 +1026,8 @@ async function draw(
                     ))}
                   </Text>,
                 ),
+              g && field("pr", <Text wrap="truncate-end">{prLink}</Text>),
+              g && field("issue", <Text wrap="truncate-end">{issueLink}</Text>),
               g?.last &&
                 field(
                   "commit",
@@ -1113,6 +1193,8 @@ async function draw(
                 <Text dimColor> · {g.last.age}</Text>
               </Text>,
             )}
+          {g && kv("pr", prLink)}
+          {g && kv("issue", issueLink)}
         </Box>
       </Box>
       {tk.length > 0 && done < tk.length && (

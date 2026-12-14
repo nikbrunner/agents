@@ -1,4 +1,29 @@
-import type { Git, GitFile } from "../types";
+import type { Git, GitFile, Issue, Pr } from "../types";
+
+export function parsePr(branch: string, out: string): Pr | null {
+  const [number = "", title = "", url = "", issueNumber = "", issueUrl = ""] = (
+    out.split("\n")[0] ?? ""
+  ).split("\t");
+  if (!/^\d+$/.test(number) || url === "") return null;
+  const issue = issueUrl !== "" ? { label: `#${issueNumber}`, url: issueUrl } : undefined;
+  return { branch, number: Number(number), title, url, issue };
+}
+
+// A Jira key counts only for a listed project and only with a base URL to link it to.
+export function lastIssue(text: string, projects: string[], base: string): Issue | null {
+  const hits: [number, Issue][] = [];
+  for (const m of text.matchAll(/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/(\d+)/g))
+    hits.push([m.index, { label: `#${m[1]}`, url: m[0] }]);
+  if (base !== "" && projects.length > 0) {
+    const keys = projects.map((p) => p.replace(/[^A-Za-z0-9]/g, "")).join("|");
+    const root = base.replace(/\/+$/, "");
+    for (const m of text.matchAll(new RegExp(`(?<![A-Za-z0-9])(?:${keys})-\\d+(?!\\d)`, "gi"))) {
+      const key = m[0].toUpperCase();
+      hits.push([m.index, { label: key, url: `${root}/browse/${key}` }]);
+    }
+  }
+  return hits.sort((a, b) => a[0] - b[0]).at(-1)?.[1] ?? null;
+}
 
 export function parseGit(repo: string, out: string): Git {
   const g: Git = {

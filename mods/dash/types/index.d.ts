@@ -23,6 +23,10 @@ export type Git = {
   untracked: number;
 };
 
+export type Issue = { label: string; url: string };
+
+export type Pr = { branch: string; number: number; title: string; url: string; issue?: Issue };
+
 export type Limit = { kind: string; percent: number; resetsAt?: string };
 
 export type Usage = {
@@ -54,6 +58,8 @@ declare module "claude-code" {
   interface PluginState {
     dash: {
       git: Git | null;
+      pr: Pr | null;
+      mentioned: Issue | null;
       agent: Agent;
       title: string;
       work: Work;

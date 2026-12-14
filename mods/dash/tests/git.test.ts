@@ -1,6 +1,47 @@
 import { expect, test } from "claude-code/testing";
 
-import { parseGit } from "../hooks/lib";
+import { lastIssue, parseGit, parsePr } from "../hooks/lib";
+
+test("parses the open PR of a branch, or none", () => {
+  expect(parsePr("feat/x", "28\tSign in page\thttps://example.com/pr/28\n")).toEqual({
+    branch: "feat/x",
+    number: 28,
+    title: "Sign in page",
+    url: "https://example.com/pr/28",
+    issue: undefined,
+  });
+  expect(parsePr("feat/x", "")).toBeNull();
+  expect(parsePr("feat/x", "no pull requests found\n")).toBeNull();
+});
+
+test("parses the issue a PR closes", () => {
+  const out = "28\tSign in page\thttps://example.com/pr/28\t7\thttps://github.com/o/r/issues/7";
+  expect(parsePr("feat/x", out)?.issue).toEqual({
+    label: "#7",
+    url: "https://github.com/o/r/issues/7",
+  });
+});
+
+test("finds the last issue a text names", () => {
+  const base = "https://jira.example.com/";
+  expect(lastIssue("PROJ-42-sign-in-page", ["PROJ"], base)).toEqual({
+    label: "PROJ-42",
+    url: "https://jira.example.com/browse/PROJ-42",
+  });
+  expect(
+    lastIssue("see PROJ-41, then https://github.com/o/r/issues/9 and PROJ-43", ["PROJ"], base),
+  ).toMatchObject({ label: "PROJ-43" });
+  expect(lastIssue("fixes https://github.com/o/r/issues/9", [], "")).toMatchObject({
+    label: "#9",
+  });
+  expect(lastIssue("PROJ-42 and XPROJ-1", ["PROJ"], "")).toBeNull();
+  expect(lastIssue("proj-42-sign-in-page", ["PROJ"], base)).toEqual({
+    label: "PROJ-42",
+    url: "https://jira.example.com/browse/PROJ-42",
+  });
+  expect(lastIssue("OTHER-42", ["PROJ"], base)).toBeNull();
+  expect(lastIssue("feat/sign-in-page", ["PROJ"], base)).toBeNull();
+});
 
 test("parses branch, divergence and dirty counts", async () => {
   const out = [
