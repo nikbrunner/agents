@@ -8,13 +8,17 @@
     "codex",
     "cursor",
     "droid",
+    "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
+    "pi",
     "warp",
-    "zed"
+    "zed",
+    "zencoder"
   ],
   "skills": {
     "logo-design": {
@@ -28,14 +32,14 @@
       "updatedAt": "2026-12-08T18:00:42.546Z"
     },
     "review-with-iter": {
-      "commit": "535e92058580f53b699ba3b71b7c87d1607f7c00",
+      "commit": "c05fce8ee6a87b0a64d11af0359536964e506f30",
       "installedAt": "2026-12-09T11:32:22.833Z",
-      "skillFolderHash": "93d0ed7cc8fd5892bd077bb2429174d47d4f8a49",
+      "skillFolderHash": "3dc0aa45191bc7d31b246f4f9d6e0c979e3c33c4",
       "skillPath": "skills/review-with-iter/SKILL.md",
       "source": "black-atom-industries/iter.nvim",
       "sourceType": "github",
       "sourceUrl": "https://github.com/black-atom-industries/iter.nvim.git",
-      "updatedAt": "2026-12-09T11:32:22.833Z"
+      "updatedAt": "2026-12-14T10:00:37.322Z"
     },
     "web-design-guidelines": {
       "installedAt": "2026-11-12T17:58:20.166Z",
