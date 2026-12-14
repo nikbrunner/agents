@@ -28,9 +28,8 @@ merge. Everything in it is a short bullet a reviewer scans top to bottom.
    spec, a decided but unbuilt change, unpushed commits. Fix what was already decided, ask about the
    rest. A commit message the diff contradicts (it claims a change the base already has, misses one,
    or gets its scope wrong) goes to the user with what the diff shows, and an offer to reword it or
-   to rebuild the run with `/nbr-git-commit-rebuild`, which the user starts. On a pushed branch,
-   either needs a force push the user approves. Done when the list holds only genuine open decisions
-   for reviewers.
+   to rebuild the run with `nbr-git-commit-rebuild`. On a pushed branch, either needs a force push
+   the user approves. Done when the list holds only genuine open decisions for reviewers.
 3. **Draft** using the template below, then run the `nbr-voice` rewrite pass on it. Done when every
    section is filled or deliberately omitted.
 4. **Show and wait.** Put the title and the body into the reply as one fenced `markdown` block,
