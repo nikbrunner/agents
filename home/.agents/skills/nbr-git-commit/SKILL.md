@@ -159,14 +159,27 @@ Print and stop:
    the turn there. No tool call follows the gate, since text before a tool call shows the user only
    a summary. Several commits get one question each, one after the other.
 
-Commit when the user says "commit" (or "commit and push"), or answers the question with a plain
-approval ("yes", "passt", "weiter"). "Review" runs `plannotator review --diff-type staged`. The
-annotations it returns are applied. Only the fix hunks are staged, by fresh `hunks.py list` IDs as
-Commit step 1 does, so held-back hunks stay out. The review findings and checks run again, then the
-gate prints. An approval that may refer to something else, such as a reply to a later message or a
-side topic, is not a go-ahead: ask again. Accepted findings are applied before the commit;
-unanswered findings count as declined. A prior approval does not carry over to a changed plan. A
-caller with its own gate (`nbr-git-commit-buckets`) replaces this step.
+**In Rex** (`REX_BLOCK` is set), the gate opens an iter review before it prints. Load
+`review-with-iter` and run its call without a `base`, so the review keeps the base the user chose.
+The question then reads "Commit with this message? Approving in iter counts as yes." The review
+shows every change on disk, and the gate's staged list stays what the commit takes.
+
+The answer decides what comes next:
+
+- "commit", or a plain approval ("yes", "passt", "weiter"): commit.
+- An iter approval (`## iter.nvim review: approved`): commit. It approves the message too.
+- "review": run `plannotator review --diff-type staged`, then handle its annotations as below.
+- Annotations, from plannotator or from iter feedback (`## iter.nvim review: changes requested`):
+  check each against the code. Fix one on a staged hunk where it holds. Answer one on a held-back or
+  stray file, without an edit. Stage only the fix hunks, by fresh `hunks.py list` IDs as Commit step
+  1 does. Run the findings and checks again, then show the gate again, in Rex with the iter review
+  opened again.
+- An approval that may refer to something else, such as a reply to a later message or a side topic:
+  ask again.
+
+Accepted findings are applied before the commit; unanswered findings count as declined. A prior
+approval does not carry over to a changed plan. A caller with its own gate
+(`nbr-git-commit-buckets`) replaces this step.
 
 "Commit and push" approves the message in advance: skip the stop, commit, push, and report the
 message afterwards. A failing check or a side-effect finding still stops here. A bare "commit" gets
