@@ -53,6 +53,9 @@ the conversation as well.
 Set it in the `env` block of Claude Code's `settings.json`, or in the shell function that starts
 that login.
 
+The task rows read Claude Code's task list. Newer models have the tools for that list only with
+`CLAUDE_CODE_ENABLE_TODO_TOOLS` set to `1` in the same `env` block.
+
 The cache row counts down from one hour, so it matches `"promptCacheTtl": "1h"`. With another cache
 setting, the countdown is off.
 
