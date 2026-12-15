@@ -21,11 +21,7 @@
     "npm:@nilskluewer/pi-cache-guard",
     "https://github.com/earendil-works/pi-claude-code"
   ],
-  "extensions": [
-    "extensions/ask-user-inline.ts",
-    "extensions/model-price.ts",
-    "-builtin:mcp"
-  ],
+  "extensions": ["extensions/ask-user-inline.ts", "extensions/model-price.ts", "-builtin:mcp"],
   "defaultProvider": "openrouter",
   "enabledModels": [
     "openrouter/deepseek/deepseek-v4.1-flash-1017",
