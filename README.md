@@ -387,8 +387,8 @@ My full settings are in [`home/.claude/settings.json`](home/.claude/settings.jso
 - `CLAUDE_CODE_SUBAGENT_MODEL`: subagents run on Haiku.
 - `ENABLE_TOOL_SEARCH`: MCP tools load when a task needs them instead of filling the context up
   front.
-- `CLAUDE_CODE_ENABLE_TODO_TOOLS`: turns the task list tools back on for newer models, so Helm can
-  show how far a session has got.
+- `CLAUDE_CODE_ENABLE_TODO_TOOLS`: turns the task list tools back on for newer models, so the
+  [dash](#dash) can show how far a session has got.
 
 ### Status line
 

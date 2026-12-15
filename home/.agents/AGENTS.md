@@ -211,7 +211,7 @@ it made unused.
 
 For any turn with more than one step of work, create a task per step before you start (`TaskCreate`
 in Claude Code) and mark each in progress and done as you go. Tasks sit at the grain of real work,
-not single tool calls. Helm reads the list to show how far a session has got.
+not single tool calls.
 
 ### Third-party code
 
@@ -251,7 +251,7 @@ changes nothing for the next project.
 ### Long-running processes
 
 A dev server, backend stack or watcher starts in a multiplexer pane, where I see its output live:
-the Shells tab, the third tab Helm's layout creates in every session (Agents, Edit, Shells). Type
+the Shells tab, the third tab lager's layout creates in every session (Agents, Edit, Shells). Type
 the command into an idle `Shell …` pane there, or split a labelled one when all are busy; the `rex`
 skill has the commands. Name the session and pane in the reply, and stop only what you started. A
 background task is the fallback outside a multiplexer.
