@@ -1,5 +1,5 @@
 {
-  "theme": "terminal",
+  "theme": "system",
   "lastChangelogVersion": "1.10.0",
   "packages": [
     "npm:pi-web-access",
@@ -20,7 +20,11 @@
     "npm:@juicesharp/rpiv-todo",
     "npm:@nilskluewer/pi-cache-guard"
   ],
-  "extensions": ["extensions/ask-user-inline.ts", "extensions/model-price.ts", "-builtin:mcp"],
+  "extensions": [
+    "extensions/ask-user-inline.ts",
+    "extensions/model-price.ts",
+    "-builtin:mcp"
+  ],
   "defaultProvider": "openrouter",
   "enabledModels": [
     "openrouter/deepseek/deepseek-v4.1-flash-1017",
