@@ -18,8 +18,7 @@
     "npm:pi-zentui",
     "npm:pi-lens",
     "npm:@juicesharp/rpiv-todo",
-    "npm:@nilskluewer/pi-cache-guard",
-    "https://github.com/earendil-works/pi-claude-code"
+    "npm:@nilskluewer/pi-cache-guard"
   ],
   "extensions": ["extensions/ask-user-inline.ts", "extensions/model-price.ts", "-builtin:mcp"],
   "defaultProvider": "openrouter",
@@ -29,10 +28,6 @@
     "openrouter/anthropic/claude-opus-5",
     "openrouter/anthropic/claude-sonnet-5.5",
     "openrouter/anthropic/claude-haiku-5.5",
-    "claude-code/claude-opus-5-5",
-    "claude-code/claude-sonnet-5-5",
-    "claude-code/claude-haiku-5-5",
-    "claude-code/claude-fable-5-2",
     "delta/Qwen/Qwen4-35B-A3B"
   ],
   "hideThinkingBlock": true,
