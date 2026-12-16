@@ -48,9 +48,9 @@
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@narumitw/pi-accounts\",\"scope\":\"user\"}": "0.54.11",
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.1"
+    "{\"source\":\"npm:@narumitw/pi-accounts\",\"scope\":\"user\"}": "0.54.13",
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.3",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.2"
   },
   "notices": {
     "cacheMisses": true,
