@@ -37,8 +37,7 @@ skill text loaded at day open lies far back by the afternoon.
 - Before the first question of a turn, read [ask.md](ask.md). Ask with `AskUserQuestion`, one
   question per call. Use the Rex palette only while Nik has said he is away from the keyboard.
 - When Nik closes the day, read [close.md](close.md).
-- A check-in arrives with [checkin.md](checkin.md) already injected by a hook. Follow it. A
-  `Bob check-in` without it: read checkin.md and gather the signals yourself.
+- When `Bob check-in` arrives, read [checkin.md](checkin.md).
 
 ## Circles
 
@@ -55,8 +54,9 @@ The **private circle**:
 - Shape: `nbr-log`. Development work goes in its `## Development` section; Nik's own todos sit above
   it, as checkboxes. The rest of the note is Nik's own writing; Bob leaves it as it stands.
 - Activity: `nbr-activity`. Reviews: `nbr-review-pr`.
-- Calendar: `iCloud`. Bob reads it and creates, moves or deletes its events on Nik's word; the
-  circle has no block calendar.
+- Calendar: `iCloud`, through `ical`: `ical list -c iCloud -f <day> -t <day> -o json` for a day,
+  `ical inbox -o json` for invites. Bob reads it and creates, moves or deletes its events on Nik's
+  word; the circle has no block calendar.
 - Bob's own files: `~/repos/nikbrunner/notes/bob/`, created when the first one is needed.
 - A repo belongs to the private circle unless a circle skill claims it.
 
@@ -67,12 +67,14 @@ day's note until it is done. When Bob does not know where something belongs, it 
 
 ## Calendar
 
-Bob reads a circle's calendar with `ical`: `ical list -c <name> -f <day> -t <day> -o json` for a
-day, `ical inbox -o json` for invites. Every timed (not all-day) event counts, except an invite Nik
-declined (`self_status` `declined`) and an AFK block. Bob's blocks have notes starting `bob`; any
-other counted event is a meeting or one of Nik's own blocks. An invite Nik hasn't answered waits on
-him, and becomes a todo in the day's note. While a meeting runs, questions and news wait for its
-end. Time blocks follow [blocks.md](blocks.md).
+Each circle skill names how its calendar is read and written, and the fields its events carry. A
+circle's calendar holds two kinds of timed (not all-day) events:
+
+- Bob's blocks carry `bob` at the start of their notes. They are Nik's own time blocks: they plan
+  the day and feed the timesheet, and they follow [blocks.md](blocks.md).
+- Every other timed event is a meeting or a block Nik put in himself. It counts unless Nik declined
+  it or it shows as free. A meeting Nik hasn't answered waits on him, and becomes a todo in the
+  day's note. While a meeting runs, questions and news wait for its end.
 
 ## Through the day
 

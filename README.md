@@ -192,10 +192,9 @@ report in the right note. It hands PR reviews and tasks out to sessions through 
 watches how much runs at once, and at day close offers to tear down sessions whose work merged,
 which it does only on my yes.
 
-Its hourly check-in runs through a hook in a circle's notes repo.
-[`hooks/checkin.ts`](hooks/checkin.ts) reads the sessions, checkouts, calendar, time-block ledger,
-PRs and tickets itself. It drops the check-in while I'm talking to Bob or when nothing changed, and
-otherwise hands Bob only what changed.
+Every hour a cron job sends Bob `Bob check-in`, and Bob works through its
+[`checkin.md`](home/.agents/skills/nbr-bob/checkin.md): meetings, sessions, PRs, tickets and mail,
+the weekly. It tells me only what changed or needs me.
 
 #### A PR review
 
