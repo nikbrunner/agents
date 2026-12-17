@@ -29,12 +29,12 @@
   ],
   "defaultProvider": "openrouter",
   "enabledModels": [
-    "openrouter/deepseek/deepseek-v4.1-flash-1017",
     "openrouter/google/gemini-4-neon",
     "openrouter/anthropic/claude-opus-5",
     "openrouter/anthropic/claude-sonnet-5.5",
     "openrouter/anthropic/claude-haiku-5.5",
-    "delta/Qwen/Qwen4-35B-A3B"
+    "delta/Qwen/Qwen4-35B-A3B",
+    "openrouter/deepseek/deepseek-v4.1-flash-1214"
   ],
   "hideThinkingBlock": true,
   "compaction": {
@@ -64,5 +64,5 @@
     "compactionCosts": true,
     "reasoningDrops": true
   },
-  "defaultModel": "deepseek/deepseek-v4.1-flash-1017"
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1214"
 }
