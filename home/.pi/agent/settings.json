@@ -18,7 +18,9 @@
     "npm:pi-zentui",
     "npm:pi-lens",
     "npm:@juicesharp/rpiv-todo",
-    "npm:@nilskluewer/pi-cache-guard"
+    "npm:@nilskluewer/pi-cache-guard",
+    "npm:@jadelclemens/pi-vim",
+    "npm:pi-fzfp"
   ],
   "extensions": [
     "extensions/ask-user-inline.ts",
